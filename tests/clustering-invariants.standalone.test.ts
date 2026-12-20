@@ -926,9 +926,9 @@ test("history-teaching default GROUPING_PACK separates distinct provincial exam 
   const zjExam = rawExtractSignature(makeItem({ id: "hist-2", title: "2026年浙江高考历史卷真题深度解析与命题趋势", publishedAt: hoursAfter(1) }));
   assert.equal(hardConflictCheck(gdExam, zjExam).level, "HARD_D", "distinct provincial exam papers must not auto-merge");
 
-  const pepNotice = rawExtractSignature(makeItem({ id: "hist-3", title: "人民教育出版社发布统编高中历史教材修订说明" }));
-  const neeaNotice = rawExtractSignature(makeItem({ id: "hist-4", title: "教育部教育考试院发布高考历史命题评析", publishedAt: hoursAfter(1) }));
-  assert.ok(pepNotice.entities.has("pep"));
-  assert.ok(neeaNotice.entities.has("neea"));
-  assert.equal(hardConflictCheck(pepNotice, neeaNotice).level, "HARD_D", "distinct institutions must not auto-merge");
+  const journalNotice = rawExtractSignature(makeItem({ id: "hist-3", title: "《历史教学》发布统编高中历史教材研究专辑" }));
+  const zhonghuaNotice = rawExtractSignature(makeItem({ id: "hist-4", title: "中华书局发布中国古代史新书修订说明", publishedAt: hoursAfter(1) }));
+  assert.ok(journalNotice.entities.has("lishijiaoxue"));
+  assert.ok(zhonghuaNotice.entities.has("zhonghua"));
+  assert.equal(hardConflictCheck(journalNotice, zhonghuaNotice).level, "HARD_D", "distinct institutions must not auto-merge");
 });

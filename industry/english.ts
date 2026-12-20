@@ -53,39 +53,30 @@ export const TAG_EN: Record<string, string> = {
   文博考古: "Museums & archaeology",
   统编教材: "Unified textbooks",
   // ENTITY_TAGS
-  人民教育出版社: "People's Education Press",
-  教育部教育考试院: "NEEA",
   "《历史教学》": "History Teaching",
-  "《中学历史教学参考》": "Reference for History Teaching in Middle Schools",
-  "《历史教学问题》": "History Teaching and Research",
-  中华书局: "Zhonghua Book Company",
-  商务印书馆: "The Commercial Press",
-  三联书店: "SDX Joint Publishing",
-  社会科学文献出版社: "SSAP",
-  国家博物馆: "National Museum of China",
-  故宫博物院: "The Palace Museum",
   中国历史研究院: "Chinese Academy of History",
+  中华书局: "Zhonghua Book Company",
+  "《读书》": "Dushu Magazine",
+  中国社会科学网: "CSSN",
+  国家人文历史: "National Humanity History",
+  澎湃私家历史: "The Paper History",
+  新京报书评周刊: "Beijing News Book Review",
+  华中师大学报: "Journal of CCNU",
+  名师工作室: "Master Teacher Studios",
 };
 
 /** 主题（topics.json 的 slug）：名字和一句话介绍。 */
 export const TOPIC_EN: Record<string, { name: string; definition: string }> = {
-  pep: { name: "People's Education Press", definition: "Revisions, official guides and teacher training for unified secondary history textbooks." },
-  neea: { name: "NEEA", definition: "Official Gaokao history paper analyses, assessment frameworks and national exam policies." },
-  moe: { name: "Ministry of Education", definition: "History curriculum standards, basic education reforms and national teaching initiatives." },
   lishijiaoxue: { name: "History Teaching", definition: "Table of contents, featured teaching papers, textbook source studies and exam research from History Teaching." },
-  zxlsjxck: { name: "Middle School History Reference", definition: "Classroom designs, thematic research and exam analyses from Reference for History Teaching in Middle Schools." },
-  lsjxwt: { name: "History Teaching & Research", definition: "Historiography, academic essays and exam studies connecting university scholarship with classrooms." },
   "cass-history": { name: "Chinese Academy of History", definition: "Major historical research findings, authoritative scholarship and public historical resources." },
   zhonghua: { name: "Zhonghua Book Company", definition: "Classical text editions, authoritative Chinese history monographs and new book releases." },
-  cp: { name: "The Commercial Press", definition: "Translated academic classics, historiography and world history new releases." },
-  sdx: { name: "SDX Joint Publishing", definition: "History monographs, scholarly essays and in-depth book reviews from SDX." },
-  ssap: { name: "SSAP / Oracle", definition: "Global history translations and new releases from SSAP, Oracle, Thornbird and Qiwei." },
-  "guangxi-normal": { name: "Guangxi Normal Univ. Press", definition: "History titles and scholarly book recommendations from Imaginist, Xinminshuo and Daxuewen." },
-  "sd-people": { name: "Guangdong People's Publishing", definition: "Modern and global history new releases from Guangdong People's Publishing and Wanyouyinli." },
-  chnmuseum: { name: "National Museum of China", definition: "Major exhibitions, artifact studies and material-culture resources for history classrooms." },
-  dpm: { name: "The Palace Museum", definition: "Ming-Qing archives, digital collections, exhibitions and imperial history materials." },
-  "bnu-history": { name: "BNU School of History", definition: "Historical scholarship, curriculum research and teacher-education updates from Beijing Normal University." },
-  "ecnu-history": { name: "ECNU Department of History", definition: "Academic research and secondary history teaching initiatives from East China Normal University." },
+  dushu: { name: "Dushu Magazine", definition: "Long-form intellectual essays, historical book reviews and humanities debates from Dushu." },
+  cssn: { name: "CSSN", definition: "Frontier historical scholarship, academic conference reports and humanities research on CSSN." },
+  gjrwls: { name: "National Humanity History", definition: "Artifact studies, thematic history essays and classroom-ready historical materials." },
+  "thepaper-history": { name: "The Paper History", definition: "Historian interviews, book excerpts, exhibition reports and modern history features." },
+  "bjnews-book": { name: "Beijing News Book Review", definition: "In-depth history book reviews, author conversations and curated reading lists." },
+  "ccnu-journal": { name: "Journal of CCNU", definition: "Selected history and secondary education scholarship from the Journal of Central China Normal University." },
+  "master-studios": { name: "Master Teacher Studios", definition: "Original lesson designs, exam studies and teaching research from master history teacher studios." },
   "senior-high": { name: "Senior High History", definition: "Lesson design, classroom strategies and exam preparation for senior high unified history courses." },
   "junior-high": { name: "Junior High History", definition: "Engaging classroom scenarios, worksheets, interdisciplinary projects and Zhongkao prep." },
   gaokao: { name: "New Gaokao History", definition: "Provincial exam paper analyses, scenario-based item trends, essay rubrics and review strategies." },
@@ -113,9 +104,9 @@ export const TOPIC_EN: Record<string, { name: string; definition: string }> = {
 
 /** 主题分组（topics.json 的 groups）。 */
 export const TOPIC_GROUP_EN: Record<string, { name: string; blurb: string }> = {
-  company: { name: "Institutions, Journals & Publishers", blurb: "Track official bodies, core teaching journals, history publishers and museums" },
+  company: { name: "Subscribed Institutions, Journals & Studios", blurb: "Followed history journals, academic institutions, book reviews and master teacher studios" },
   field: { name: "Grades & Teaching Themes", blurb: "Explore by grade and theme: Gaokao, Zhongkao, big-unit teaching, primary sources…" },
-  genre: { name: "Content Formats", blurb: "Browse by format: lesson designs, exam studies, textbooks, papers, new books…" },
+  genre: { name: "Core Teaching Formats", blurb: "Browse by format: lesson designs, exam studies, textbooks, papers, new books…" },
 };
 
 /** 日报报头重点发布单位（RELEASE 为 null 时不显示）。 */

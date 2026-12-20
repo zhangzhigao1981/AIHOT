@@ -102,7 +102,7 @@ const provider = await stub(async (_hit, req) => {
   }
   if (step === "structure") {
     if (marker === "BAD_STRUCT") return answer("invalid output");
-    return answer({ category: "lesson-design", tags: ["教学设计", "大单元教学"], subjects: ["pep", "unknown-co"], scope: "single", fact: { title: `事实 ${marker}`, subject: "人教社", action: "发布", object: "统编教材教研方案", occurredAt: null, evidence: "a lab released a model", conditions: [] } });
+    return answer({ category: "lesson-design", tags: ["教学设计", "大单元教学"], subjects: ["cssn", "unknown-co"], scope: "single", fact: { title: `事实 ${marker}`, subject: "社科网", action: "发布", object: "统编教材教研方案", occurredAt: null, evidence: "a lab released a model", conditions: [] } });
   }
   if (step === "structure_summarize") {
     if (marker === "BAD_MERGED_KEY") {
@@ -122,8 +122,8 @@ const provider = await stub(async (_hit, req) => {
       });
     }
     return answer({
-      category: "lesson-design", tags: ["教学设计", "大单元教学"], subjects: ["pep", "unknown-co"], scope: "single",
-      fact: { title: `事实 ${marker}`, subject: "人教社", action: "发布", object: "统编教材教研方案", occurredAt: null, evidence: "a lab released a model", conditions: [] },
+      category: "lesson-design", tags: ["教学设计", "大单元教学"], subjects: ["cssn", "unknown-co"], scope: "single",
+      fact: { title: `事实 ${marker}`, subject: "社科网", action: "发布", object: "统编教材教研方案", occurredAt: null, evidence: "a lab released a model", conditions: [] },
       titleZh: `合并摘要标题 ${marker}`,
       summaryZh: `合并摘要 ${marker}。第二句补充影响。`,
     });
@@ -169,8 +169,8 @@ test("a selected item: prefilter, two scores, the content understanding and the 
   const r = await row(id);
   assert.deepEqual([r.title_zh, r.reason_zh, r.category, r.receipt_ids.length], ["理解标题 CLEAR", "理由 CLEAR", "lesson-design", 5]);
   // Failure case: the writer's independent labels contradict the structural category.
-  assert.deepEqual(r.tags, ["教学设计", "大单元教学", "人民教育出版社"], "category and tags come from the same structural judgement, plus the verified subject tag");
-  assert.deepEqual(r.subjects, ["pep"]);
+  assert.deepEqual(r.tags, ["教学设计", "大单元教学", "中国社会科学网"], "category and tags come from the same structural judgement, plus the verified subject tag");
+  assert.deepEqual(r.subjects, ["cssn"]);
   assert.deepEqual([r.output.writer, r.output.itemType, r.output.prefilter.label, r.output.fact.title], ["understand", "lesson_design", "PASS", "事实 CLEAR"]);
   assert.equal(r.output.scope, "single");
   assert.equal(r.output.fact.evidence, "a lab released a model");
@@ -262,7 +262,7 @@ test("unselected items skip understand_article, merge structure+summary on a sha
   const nearRow = await row(nearId);
   assert.equal(nearRow.receipt_ids.length, 4, "merged receipt is recorded once, not duplicated");
   assert.equal(nearRow.output.writer, "summarize");
-  assert.deepEqual(nearRow.tags, ["教学设计", "大单元教学", "人民教育出版社"], "merged call still produces grounded structure tags");
+  assert.deepEqual(nearRow.tags, ["教学设计", "大单元教学", "中国社会科学网"], "merged call still produces grounded structure tags");
 
   // Out-of-band clearly low score: early-stops after 1 score call + 1 merged structure_summarize call (3 receipts total).
   const earlyLowId = await article("EARLY_LOW");

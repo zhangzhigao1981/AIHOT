@@ -166,16 +166,16 @@ test("the listener epoch counts transitions, including a disconnect and reconnec
 });
 
 test("topic matching follows the SQL membership cases and directory order", () => {
-  const topics = ["big-unit", "pep", "lishijiaoxue"].map(slug => findTopic(slug)!);
+  const topics = ["big-unit", "cssn", "lishijiaoxue"].map(slug => findTopic(slug)!);
   const cases: Array<[string, string | null, string[], string[]]> = [
     ["", null, ["大单元教学"], ["big-unit"]],
-    ["人民教育出版社 大单元教学", null, [], []],
+    ["中国社会科学网 大单元教学", null, [], []],
     ["", null, ["entity:lishijiaoxue"], ["lishijiaoxue"]],
-    ["Unrelated", null, ["entity:lishijiaoxue", "entity:pep"], []],
-    ["Unrelated", "《历史教学》刊发新文", ["entity:lishijiaoxue", "entity:pep"], ["lishijiaoxue"]],
-    ["无关标题", null, ["entity:pep", "entity:zhonghua"], []],
-    ["人教社发布统编教材解读", null, ["entity:pep", "entity:zhonghua"], ["pep"]],
-    ["未来教研", null, ["大单元教学", "entity:lishijiaoxue"], ["lishijiaoxue", "big-unit"]],
+    ["Unrelated", null, ["entity:lishijiaoxue", "entity:cssn"], []],
+    ["Unrelated", "《历史教学》刊发新文", ["entity:lishijiaoxue", "entity:cssn"], ["lishijiaoxue"]],
+    ["无关标题", null, ["entity:cssn", "entity:zhonghua"], []],
+    ["社科网发布史学前沿专题", null, ["entity:cssn", "entity:zhonghua"], ["cssn"]],
+    ["未来教研", null, ["大单元教学", "entity:lishijiaoxue"], ["big-unit", "lishijiaoxue"]],
   ];
   for (const [title, originalTitle, tags, expected] of cases) {
     assert.deepEqual(matchTopicSlugs({ title, originalTitle, tags }, topics), expected);

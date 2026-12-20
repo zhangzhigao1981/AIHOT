@@ -43,7 +43,7 @@ export async function withdrawalReports() {
     at: new Date(Date.now() - hoursAgo * 3600_000), originalTitle: `中华书局新书 ${n}`,
     title: `${subject} 消息 ${n}`, subjects: [subject],
   });
-  return { older: await publish(1, 3), newer: await publish(2, 1), corrected: await publish(3, 2, "pep") };
+  return { older: await publish(1, 3), newer: await publish(2, 1), corrected: await publish(3, 2, "cssn") };
 }
 
 export async function story(title: string): Promise<{ id: number; publicId: string }> {

@@ -12,8 +12,8 @@
     },
     {
       "key": "company",
-      "name": "机构、刊物与出版社",
-      "blurb": "追踪核心历史期刊、学术机构、文史出版社与博物馆的最新发文"
+      "name": "订阅机构、刊物与名师号",
+      "blurb": "对应已订阅的重点历史期刊、学术机构、文史书评号与名师工作室"
     }
   ],
   "topics": [
@@ -183,7 +183,7 @@
       "name": "《历史教学》",
       "group": "company",
       "entityId": "lishijiaoxue",
-      "aliases": ["历史教学杂志"],
+      "aliases": ["历史教学编辑部", "历史教学杂志"],
       "definition": "历史教学领域核心期刊《历史教学》的当期目录、重点论文、教材史料辨析与命题研究文章。"
     },
     {
@@ -198,117 +198,64 @@
       "name": "中华书局",
       "group": "company",
       "entityId": "zhonghua",
+      "aliases": ["中华书局1912"],
       "definition": "中华书局古籍整理、中国史权威专著、文史新书快递与书评荐读。"
     },
     {
-      "slug": "pep",
-      "name": "人民教育出版社",
+      "slug": "dushu",
+      "name": "《读书》杂志",
       "group": "company",
-      "entityId": "pep",
-      "aliases": ["人教社", "人教历史", "统编教材"],
-      "definition": "统编初中与高中历史教材的修订动态、官方教材解读、教师培训及配套教研资源。"
+      "entityId": "dushu",
+      "aliases": ["读书杂志", "三联书店", "生活·读书·新知三联书店"],
+      "definition": "三联《读书》杂志的思想文化长文、史学书评与人文学术前沿讨论。"
     },
     {
-      "slug": "neea",
-      "name": "教育部教育考试院",
+      "slug": "cssn",
+      "name": "中国社会科学网",
       "group": "company",
-      "entityId": "neea",
-      "aliases": ["教育部考试中心", "中国教育考试网"],
-      "definition": "高考历史全国卷官方命题解析、试题评析、考试评价体系与考务政策发布。"
+      "entityId": "cssn",
+      "aliases": ["社科网", "中国社会科学报"],
+      "definition": "中国社会科学网的历史学科前沿论文、学术会议综述与社科研究动态。"
     },
     {
-      "slug": "moe",
-      "name": "教育部 / 课程教材研究所",
+      "slug": "gjrwls",
+      "name": "国家人文历史",
       "group": "company",
-      "entityId": "moe",
-      "aliases": ["教育部", "课程教材研究所"],
-      "definition": "历史课程标准修订、基础教育课改政策、中高考改革文件与国家级教研部署。"
+      "entityId": "gjrwls",
+      "aliases": ["国历"],
+      "definition": "《国家人文历史》的文物解读、历史专题深挖与可引入课堂的文史素材。"
     },
     {
-      "slug": "zxlsjxck",
-      "name": "《中学历史教学参考》",
+      "slug": "thepaper-history",
+      "name": "澎湃私家历史",
       "group": "company",
-      "entityId": "zxlsjxck",
-      "aliases": ["中史参"],
-      "definition": "《中学历史教学参考》的专题教研、教学设计案例、中高考真题研究与一线课改讨论。"
+      "entityId": "thepaper-history",
+      "aliases": ["私家历史"],
+      "definition": "澎湃私家历史的史学访谈、书评书摘、学术展览报道与近现代史专题。"
     },
     {
-      "slug": "lsjxwt",
-      "name": "《历史教学问题》",
+      "slug": "bjnews-book",
+      "name": "新京报书评周刊",
       "group": "company",
-      "entityId": "lsjxwt",
-      "definition": "华东师大主办《历史教学问题》的学术研究、史学前沿融入中学教学及命题论文。"
+      "entityId": "bjnews-book",
+      "aliases": ["新京报书评"],
+      "definition": "《新京报书评周刊》的文史新书精评、学者对谈与历史主题书单。"
     },
     {
-      "slug": "cp",
-      "name": "商务印书馆",
+      "slug": "ccnu-journal",
+      "name": "华中师大学报",
       "group": "company",
-      "entityId": "cp",
-      "definition": "商务印书馆汉译世界学术名著、史学理论与世界史新书快递及专题书讯。"
+      "entityId": "ccnu-journal",
+      "aliases": ["华中师范大学学报", "华中师范大学学报人文社会科学版"],
+      "definition": "《华中师范大学学报（人文社会科学版）》的历史学与基础教育研究论文精选。"
     },
     {
-      "slug": "sdx",
-      "name": "三联书店",
+      "slug": "master-studios",
+      "name": "名师工作室",
       "group": "company",
-      "entityId": "sdx",
-      "aliases": ["生活·读书·新知三联书店"],
-      "definition": "三联书店文史新书、学术大家专著、历史随笔与深度书评。"
-    },
-    {
-      "slug": "ssap",
-      "name": "社会科学文献出版社",
-      "group": "company",
-      "entityId": "ssap",
-      "aliases": ["社科文献", "甲骨文", "索·恩", "启微"],
-      "definition": "社科文献出版社及甲骨文、索·恩、启微等品牌的历史新书速递与全球史译著。"
-    },
-    {
-      "slug": "guangxi-normal",
-      "name": "广西师范大学出版社",
-      "group": "company",
-      "entityId": "guangxi-normal",
-      "aliases": ["理想国", "新民说", "大学问"],
-      "definition": "广西师大出版社及理想国、新民说、大学问等品牌的史学专著与新书荐读。"
-    },
-    {
-      "slug": "sd-people",
-      "name": "广东人民出版社",
-      "group": "company",
-      "entityId": "sd-people",
-      "aliases": ["万有引力"],
-      "definition": "广东人民出版社及万有引力书系推出的近现代史、全球史与思想史新书动态。"
-    },
-    {
-      "slug": "chnmuseum",
-      "name": "中国国家博物馆",
-      "group": "company",
-      "entityId": "chnmuseum",
-      "aliases": ["国家博物馆", "国博"],
-      "definition": "中国国家博物馆重磅特展、馆藏文物深度解读与可引入历史课堂的实物史料。"
-    },
-    {
-      "slug": "dpm",
-      "name": "故宫博物院",
-      "group": "company",
-      "entityId": "dpm",
-      "aliases": ["故宫", "数字故宫"],
-      "definition": "故宫博物院明清档案、文物数字资源、学术展览与宫廷史料解读。"
-    },
-    {
-      "slug": "bnu-history",
-      "name": "北京师范大学历史学院",
-      "group": "company",
-      "entityId": "bnu-history",
-      "aliases": ["北师大历史学院"],
-      "definition": "北京师范大学历史学院的史学研究、基础教育历史课标与师资教研动态。"
-    },
-    {
-      "slug": "ecnu-history",
-      "name": "华东师范大学历史学系",
-      "group": "company",
-      "entityId": "ecnu-history",
-      "aliases": ["华东师大历史系"],
-      "definition": "华东师范大学历史学系的学术研究、历史教育硕士教研与中学历史教学讨论。"
+      "entityId": "master-studios",
+      "aliases": ["庞友海教学专家工作室", "王慧卿工作室", "郑耿标名师工作室", "长福工作室"],
+      "definition": "庞友海、王慧卿、郑耿标、长福等中学历史名师工作室的原创课例、命题研究与教研成果。"
     }
   ]
 }

@@ -138,20 +138,18 @@ export const TOPIC_TAGS = [
   "统编教材",
 ] as const;
 
-/** 可选的实体标签（权威教研机构、核心期刊、重点文史出版社与博物馆）。 */
+/** 可选的实体标签（与已订阅的权威机构、核心期刊、文史书评号及名师工作室严格对应）。 */
 export const ENTITY_TAGS = [
-  "人民教育出版社",
-  "教育部教育考试院",
   "《历史教学》",
-  "《中学历史教学参考》",
-  "《历史教学问题》",
-  "中华书局",
-  "商务印书馆",
-  "三联书店",
-  "社会科学文献出版社",
-  "国家博物馆",
-  "故宫博物院",
   "中国历史研究院",
+  "中华书局",
+  "《读书》",
+  "中国社会科学网",
+  "国家人文历史",
+  "澎湃私家历史",
+  "新京报书评周刊",
+  "华中师大学报",
+  "名师工作室",
 ] as const;
 
 /** 模型常写的近义词，统一成词表里的写法。 */
@@ -213,12 +211,15 @@ export const TAG_SYNONYMS: Readonly<Record<string, string>> = {
   教学评价: "作业/评价",
   博物馆: "博物馆/文物",
   文物: "博物馆/文物",
-  人教社: "人民教育出版社",
-  中史参: "《中学历史教学参考》",
-  国博: "国家博物馆",
-  故宫: "故宫博物院",
-  社科文献: "社会科学文献出版社",
-  甲骨文: "社会科学文献出版社",
+  历史教学编辑部: "《历史教学》",
+  历史教学杂志: "《历史教学》",
+  读书杂志: "《读书》",
+  社科网: "中国社会科学网",
+  国历: "国家人文历史",
+  私家历史: "澎湃私家历史",
+  新京报书评: "新京报书评周刊",
+  华中师范大学学报: "华中师大学报",
+  中华书局1912: "中华书局",
 };
 
 /** 网页前端展示的标签名：把内部斜杠写法换成自然短词，null 表示不对读者展示。 */
@@ -239,42 +240,11 @@ export const TAG_DISPLAY: Readonly<Record<string, string | null>> = {
  * 机构/刊物/出版社主题：id → 显示名、卡片上显示的标签（null 表示只用 entity:<id> 归类）、别名。
  */
 export const ENTITIES: Record<string, { name: string; displayTag: string | null; aliases: string[]; orgNames?: string[]; otherNames?: string[]; ownerOnly?: true }> = {
-  pep: {
-    name: "人民教育出版社",
-    displayTag: "人民教育出版社",
-    aliases: ["人教社", "人教历史", "人民教育出版社", "人教教材培训"],
-    orgNames: ["人民教育出版社", "人民教育出版社历史编辑室", "人教社"],
-    otherNames: ["人教历史", "统编历史教材"],
-  },
-  neea: {
-    name: "教育部教育考试院",
-    displayTag: "教育部教育考试院",
-    aliases: ["教育部教育考试院", "教育部考试中心", "中国教育考试网"],
-    orgNames: ["教育部教育考试院", "教育部考试中心"],
-  },
-  moe: {
-    name: "教育部 / 课程教材研究所",
-    displayTag: null,
-    aliases: ["教育部", "课程教材研究所", "基础教育司"],
-    orgNames: ["教育部", "教育部基础教育司", "教育部课程教材研究所"],
-  },
   lishijiaoxue: {
     name: "《历史教学》",
     displayTag: "《历史教学》",
-    aliases: ["历史教学", "《历史教学》", "历史教学社", "历史教学杂志"],
+    aliases: ["历史教学", "《历史教学》", "历史教学社", "历史教学编辑部", "历史教学杂志"],
     orgNames: ["《历史教学》编辑部", "历史教学社"],
-  },
-  zxlsjxck: {
-    name: "《中学历史教学参考》",
-    displayTag: "《中学历史教学参考》",
-    aliases: ["中学历史教学参考", "《中学历史教学参考》", "中史参"],
-    orgNames: ["《中学历史教学参考》编辑部", "中史参"],
-  },
-  lsjxwt: {
-    name: "《历史教学问题》",
-    displayTag: "《历史教学问题》",
-    aliases: ["历史教学问题", "《历史教学问题》"],
-    orgNames: ["《历史教学问题》编辑部"],
   },
   "cass-history": {
     name: "中国历史研究院",
@@ -288,97 +258,76 @@ export const ENTITIES: Record<string, { name: string; displayTag: string | null;
     aliases: ["中华书局", "中华书局1912"],
     orgNames: ["中华书局"],
   },
-  cp: {
-    name: "商务印书馆",
-    displayTag: "商务印书馆",
-    aliases: ["商务印书馆", "商务学术"],
-    orgNames: ["商务印书馆"],
+  dushu: {
+    name: "《读书》杂志",
+    displayTag: "《读书》",
+    aliases: ["读书杂志", "《读书》", "三联读书", "三联书店", "生活·读书·新知三联书店"],
+    orgNames: ["《读书》杂志", "生活·读书·新知三联书店"],
   },
-  sdx: {
-    name: "三联书店",
-    displayTag: "三联书店",
-    aliases: ["三联书店", "生活·读书·新知三联书店", "三联学术"],
-    orgNames: ["生活·读书·新知三联书店", "三联书店"],
+  cssn: {
+    name: "中国社会科学网",
+    displayTag: "中国社会科学网",
+    aliases: ["中国社会科学网", "社科网", "中国社会科学报"],
+    orgNames: ["中国社会科学网", "中国社会科学杂志社"],
   },
-  ssap: {
-    name: "社会科学文献出版社",
-    displayTag: "社会科学文献出版社",
-    aliases: ["社会科学文献出版社", "社科文献", "甲骨文丛书", "索·恩", "启微"],
-    orgNames: ["社会科学文献出版社", "甲骨文工作室"],
+  gjrwls: {
+    name: "国家人文历史",
+    displayTag: "国家人文历史",
+    aliases: ["国家人文历史", "国历"],
+    orgNames: ["《国家人文历史》杂志社", "国家人文历史"],
   },
-  "guangxi-normal": {
-    name: "广西师范大学出版社",
-    displayTag: null,
-    aliases: ["广西师大出版社", "广西师范大学出版社", "理想国", "新民说", "大学问"],
-    orgNames: ["广西师范大学出版社", "广西师大出版社"],
+  "thepaper-history": {
+    name: "澎湃私家历史",
+    displayTag: "澎湃私家历史",
+    aliases: ["澎湃私家历史", "私家历史", "澎湃新闻私家历史"],
+    orgNames: ["澎湃新闻·私家历史", "澎湃私家历史"],
   },
-  "sd-people": {
-    name: "广东人民出版社",
-    displayTag: null,
-    aliases: ["广东人民出版社", "万有引力书系"],
-    orgNames: ["广东人民出版社", "万有引力"],
+  "bjnews-book": {
+    name: "新京报书评周刊",
+    displayTag: "新京报书评周刊",
+    aliases: ["新京报书评周刊", "新京报书评"],
+    orgNames: ["新京报书评周刊"],
   },
-  chnmuseum: {
-    name: "中国国家博物馆",
-    displayTag: "国家博物馆",
-    aliases: ["中国国家博物馆", "国家博物馆", "国博"],
-    orgNames: ["中国国家博物馆", "国家博物馆"],
+  "ccnu-journal": {
+    name: "华中师大学报",
+    displayTag: "华中师大学报",
+    aliases: ["华中师范大学学报", "华中师范大学学报人文社会科学版", "华中师大学报"],
+    orgNames: ["华中师范大学学报（人文社会科学版）"],
   },
-  dpm: {
-    name: "故宫博物院",
-    displayTag: "故宫博物院",
-    aliases: ["故宫博物院", "微故宫", "数字故宫"],
-    orgNames: ["故宫博物院"],
-  },
-  "bnu-history": {
-    name: "北京师范大学历史学院",
-    displayTag: null,
-    ownerOnly: true,
-    aliases: ["北师大历史学院", "北京师范大学历史学院"],
-    orgNames: ["北京师范大学历史学院"],
-  },
-  "ecnu-history": {
-    name: "华东师范大学历史学系",
-    displayTag: null,
-    ownerOnly: true,
-    aliases: ["华东师大历史系", "华东师范大学历史学系"],
-    orgNames: ["华东师范大学历史学系"],
+  "master-studios": {
+    name: "名师工作室",
+    displayTag: "名师工作室",
+    aliases: ["名师工作室", "重庆市庞友海教学专家工作室", "中原名师王慧卿工作室", "郑耿标名师工作室", "长福工作室", "虢都史话"],
+    orgNames: ["重庆市庞友海教学专家工作室", "中原名师王慧卿工作室", "郑耿标名师工作室", "长福工作室"],
   },
 };
 
 /**
- * 身份词典：摘要和标题里出现的权威机构、期刊或出版社，必须在原文里也出现过，否则退回原标题、丢掉摘要（防止模型张冠李戴）。
+ * 身份词典：摘要和标题里出现的权威机构、期刊或媒体号，必须在原文里也出现过，否则退回原标题、丢掉摘要（防止模型张冠李戴）。
  */
 export const IDENTITY_LEXICON: ReadonlyArray<{ id: string; name: string; patterns: RegExp[] }> = [
-  { id: "pep", name: "人民教育出版社", patterns: [/人民教育出版社|人教社|人教历史|人教教材/i] },
-  { id: "neea", name: "教育部教育考试院", patterns: [/教育部教育考试院|教育部考试中心|中国教育考试网/i] },
   { id: "lishijiaoxue", name: "《历史教学》", patterns: [/《历史教学》|历史教学社|历史教学编辑部/i] },
-  { id: "zxlsjxck", name: "《中学历史教学参考》", patterns: [/中学历史教学参考|中史参/i] },
-  { id: "lsjxwt", name: "《历史教学问题》", patterns: [/历史教学问题/i] },
   { id: "cass-history", name: "中国历史研究院", patterns: [/中国历史研究院/i] },
   { id: "zhonghua", name: "中华书局", patterns: [/中华书局/i] },
-  { id: "cp", name: "商务印书馆", patterns: [/商务印书馆/i] },
-  { id: "sdx", name: "三联书店", patterns: [/三联书店|生活[·.]读书[·.]新知三联/i] },
-  { id: "ssap", name: "社会科学文献出版社", patterns: [/社会科学文献出版社|社科文献/i] },
-  { id: "chnmuseum", name: "中国国家博物馆", patterns: [/中国国家博物馆|国家博物馆/i] },
-  { id: "dpm", name: "故宫博物院", patterns: [/故宫博物院/i] },
+  { id: "dushu", name: "《读书》杂志", patterns: [/《读书》|读书杂志|生活[·.]读书[·.]新知三联/i] },
+  { id: "cssn", name: "中国社会科学网", patterns: [/中国社会科学网|中国社会科学报/i] },
+  { id: "gjrwls", name: "国家人文历史", patterns: [/国家人文历史/i] },
+  { id: "thepaper-history", name: "澎湃私家历史", patterns: [/澎湃私家历史|私家历史/i] },
+  { id: "bjnews-book", name: "新京报书评周刊", patterns: [/新京报书评周刊|新京报书评/i] },
+  { id: "ccnu-journal", name: "华中师大学报", patterns: [/华中师范大学学报|华中师大学报/i] },
+  { id: "master-studios", name: "名师工作室", patterns: [/庞友海教学专家工作室|王慧卿工作室|郑耿标名师工作室|长福工作室|名师工作室/i] },
 ];
 
 /** 这些域名上的文章，发布方就是对应的机构或出版社（公众号平台 mp.weixin.qq.com 不算）。 */
 export const PUBLISHER_DOMAINS: ReadonlyArray<{ entityId: string; domains: readonly string[] }> = [
-  { entityId: "pep", domains: ["pep.com.cn"] },
-  { entityId: "neea", domains: ["neea.edu.cn"] },
-  { entityId: "moe", domains: ["moe.gov.cn"] },
   { entityId: "zhonghua", domains: ["zhbc.com.cn"] },
-  { entityId: "cp", domains: ["cp.com.cn"] },
-  { entityId: "chnmuseum", domains: ["chnmuseum.cn"] },
-  { entityId: "dpm", domains: ["dpm.org.cn"] },
+  { entityId: "cssn", domains: ["cssn.cn"] },
 ];
 
 /** 原文里的这些写法也算提到了对应机构或刊物。 */
 export const IDENTITY_CONTEXT_ALIASES: ReadonlyArray<{ entityId: string; pattern: RegExp }> = [
-  { entityId: "zxlsjxck", pattern: /中史参/i },
-  { entityId: "pep", pattern: /人教社/i },
+  { entityId: "gjrwls", pattern: /国历/i },
+  { entityId: "cssn", pattern: /社科网/i },
 ];
 
 /**
@@ -387,23 +336,16 @@ export const IDENTITY_CONTEXT_ALIASES: ReadonlyArray<{ entityId: string; pattern
  */
 export const GROUPING_PACK = {
   entities: [
-    { id: "pep", pattern: /人民教育出版社|人教社|人教历史|人教版/i },
-    { id: "neea", pattern: /教育部教育考试院|教育部考试中心|中国教育考试网/i },
-    { id: "moe", pattern: /教育部|课程教材研究所|基础教育司/i },
-    { id: "lishijiaoxue", pattern: /《历史教学》|历史教学社/i },
-    { id: "zxlsjxck", pattern: /中学历史教学参考|中史参/i },
-    { id: "lsjxwt", pattern: /历史教学问题/i },
+    { id: "lishijiaoxue", pattern: /《历史教学》|历史教学社|历史教学编辑部/i },
     { id: "cass-history", pattern: /中国历史研究院/i },
     { id: "zhonghua", pattern: /中华书局/i },
-    { id: "cp", pattern: /商务印书馆/i },
-    { id: "sdx", pattern: /三联书店|生活[·.]读书[·.]新知三联/i },
-    { id: "ssap", pattern: /社会科学文献出版社|社科文献|甲骨文丛书|索·恩/i },
-    { id: "guangxi-normal", pattern: /广西师大出版社|广西师范大学出版社|理想国|新民说|大学问/i },
-    { id: "sd-people", pattern: /广东人民出版社|万有引力书系/i },
-    { id: "chnmuseum", pattern: /中国国家博物馆|国家博物馆|国博/i },
-    { id: "dpm", pattern: /故宫博物院|微故宫/i },
-    { id: "bnu-history", pattern: /北师大历史学院|北京师范大学历史学院/i },
-    { id: "ecnu-history", pattern: /华东师大历史系|华东师范大学历史学系/i },
+    { id: "dushu", pattern: /《读书》|读书杂志|三联书店/i },
+    { id: "cssn", pattern: /中国社会科学网|社科网/i },
+    { id: "gjrwls", pattern: /国家人文历史/i },
+    { id: "thepaper-history", pattern: /澎湃私家历史|私家历史/i },
+    { id: "bjnews-book", pattern: /新京报书评周刊|新京报书评/i },
+    { id: "ccnu-journal", pattern: /华中师范大学学报|华中师大学报/i },
+    { id: "master-studios", pattern: /庞友海教学专家工作室|王慧卿工作室|郑耿标名师工作室|长福工作室/i },
   ],
   productFamilies: [
     "中外历史纲要",

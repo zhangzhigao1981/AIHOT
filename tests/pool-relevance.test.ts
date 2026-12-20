@@ -51,15 +51,15 @@ test("short and multi-term relevance keep cross-field AND and deterministic scor
 });
 
 test("company relevance retains tag-only candidates, boosts and unique totals", async () => {
-  await add("company-both", "人教社", "人教社", { title: "人民教育出版社", tags: ["entity:pep"], age: 100 });
-  await add("company-tag", "", "", { tags: ["entity:pep"], noSearchRow: true, age: 1 });
-  await add("company-text", "人教社 qy", "人教社", { title: "人民教育出版社", age: 60 });
-  await add("company-low", "人教社", "", { age: 1 });
-  await add("company-withdrawn", "人教社", "人教社", { tags: ["entity:pep"], visibility: "withdrawn" });
-  const company = await loadPool(query("人教社"));
+  await add("company-both", "社科网", "社科网", { title: "中国社会科学网", tags: ["entity:cssn"], age: 100 });
+  await add("company-tag", "", "", { tags: ["entity:cssn"], noSearchRow: true, age: 1 });
+  await add("company-text", "社科网 qy", "社科网", { title: "中国社会科学网", age: 60 });
+  await add("company-low", "社科网", "", { age: 1 });
+  await add("company-withdrawn", "社科网", "社科网", { tags: ["entity:cssn"], visibility: "withdrawn" });
+  const company = await loadPool(query("社科网"));
   assert.deepEqual(company.items.map(item => item.id), ["company-both", "company-tag", "company-text", "company-low"].map(id));
   assert.equal(company.total, 4, "the text-and-tag candidate counts once");
-  const multi = await loadPool(query("人教社 qy"));
+  const multi = await loadPool(query("社科网 qy"));
   assert.deepEqual(multi.items.map(item => item.id), [id("company-text")], "only the whole company alias expands the candidates");
 });
 
