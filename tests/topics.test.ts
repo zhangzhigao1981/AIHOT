@@ -79,10 +79,10 @@ test("a company topic takes the articles about it, not the ones that only mentio
     const res = await app.inject({ method: "GET", url: `/api/site/items/${id}` });
     return (JSON.parse(res.body) as { topics: Array<{ slug: string }> }).topics.map((t) => t.slug);
   };
-  assert.deepEqual(await topicsOf(about), ["lishijiaoxue", "lesson-designs"]);
-  assert.deepEqual(await topicsOf(subpoena), ["pep", "lesson-designs"]);
+  assert.deepEqual(await topicsOf(about), ["lesson-designs", "lishijiaoxue"]);
+  assert.deepEqual(await topicsOf(subpoena), ["lesson-designs", "pep"]);
   assert.deepEqual(await topicsOf(pact), ["lesson-designs"]);
-  assert.deepEqual(await topicsOf(bigUnit), ["big-unit", "lesson-designs"]);
+  assert.deepEqual(await topicsOf(bigUnit), ["lesson-designs", "big-unit"]);
 });
 
 test("an article page says which of its tags are a topic's own", async () => {
@@ -91,7 +91,7 @@ test("an article page says which of its tags are a topic's own", async () => {
   const body = JSON.parse(res.body) as { tags: string[]; tagTopics: Record<string, string>; topics: Array<{ slug: string }> };
   assert.deepEqual(body.tags, ["教学设计", "大单元教学", "史料实证", "《历史教学》", "人民教育出版社", "自定义词"]);
   assert.deepEqual(body.tagTopics, { "教学设计": "lesson-designs", "大单元教学": "big-unit", "史料实证": "historical-evidence", "《历史教学》": "lishijiaoxue", "人民教育出版社": "pep" });
-  assert.deepEqual(body.topics.map((t) => t.slug), ["lishijiaoxue", "big-unit", "historical-evidence", "lesson-designs"]);
+  assert.deepEqual(body.topics.map((t) => t.slug), ["lesson-designs", "big-unit", "historical-evidence", "lishijiaoxue"]);
 });
 
 test("renaming a company topic keeps its old full name usable for search", async () => {
@@ -106,7 +106,7 @@ test("renaming a company topic keeps its old full name usable for search", async
 test("a story page names the topics of its reports", async () => {
   const launch = await story(`大单元教学新方案发布 ${T}`);
   await report({ source: OFFICIAL, at: hoursAgo(26), title: `大单元教学新方案发布 ${T}`, tags: ["大单元教学"], fact: await fact(launch.id, "发布大单元方案") });
-  assert.deepEqual(await topicsOfStory(launch.id), [{ slug: "big-unit", name: "大单元教学" }, { slug: "lesson-designs", name: "教学设计" }]);
+  assert.deepEqual(await topicsOfStory(launch.id), [{ slug: "lesson-designs", name: "教学设计" }, { slug: "big-unit", name: "大单元教学" }]);
 });
 
 test("withdrawn articles stay out of lists and counts", async () => {
@@ -138,7 +138,7 @@ test("every topic has a page; unknown topics have none, and a page past the end 
   }
   const index = await app.inject({ method: "GET", url: "/api/site/topics" });
   const body = JSON.parse(index.body) as { groups: Array<{ key: string }>; topics: Array<{ slug: string }> };
-  assert.deepEqual(body.groups.map((g) => g.key), ["company", "field", "genre"]);
+  assert.deepEqual(body.groups.map((g) => g.key), ["genre", "field", "company"]);
   assert.deepEqual(body.topics.map((t) => t.slug).sort(), TOPICS.map((t) => t.slug).sort(), "the index lists every topic");
 });
 

@@ -1,22 +1,205 @@
 {
   "groups": [
     {
-      "key": "company",
-      "name": "机构、刊物与出版社",
-      "blurb": "追踪权威教研机构、核心历史教学期刊、文史出版社与博物馆的最新发文"
+      "key": "genre",
+      "name": "核心教研内容",
+      "blurb": "直达最常看的方向：教学设计、命题研究、课件学案、教材课标、论文课题与历史新书"
     },
     {
       "key": "field",
-      "name": "教研专题与学段",
-      "blurb": "按学段与教研方向深挖：高中新高考、初中中考、大单元教学、史料实证、文博考古……"
+      "name": "学段与教研专题",
+      "blurb": "按学段与教研议题深挖：高中新高考、初中中考、大单元教学、史料实证、文博考古……"
     },
     {
-      "key": "genre",
-      "name": "内容形态",
-      "blurb": "按内容类型查看：教学设计、课件学案、命题研究、教材课标、论文课题、历史新书……"
+      "key": "company",
+      "name": "机构、刊物与出版社",
+      "blurb": "追踪核心历史期刊、学术机构、文史出版社与博物馆的最新发文"
     }
   ],
   "topics": [
+    {
+      "slug": "lesson-designs",
+      "name": "教学设计",
+      "group": "genre",
+      "tags": ["教学设计"],
+      "definition": "结构完整、问题链清晰、可直接用于或改编进中学课堂的优质教案与公开课设计。"
+    },
+    {
+      "slug": "exam-studies",
+      "name": "命题研究",
+      "group": "genre",
+      "tags": ["命题研究"],
+      "definition": "中高考真题深度剖析、情境题命制技术、干扰项逻辑分析与备考复习方法论。"
+    },
+    {
+      "slug": "courseware-worksheets",
+      "name": "课件与学案",
+      "group": "genre",
+      "tags": ["课件/学案"],
+      "definition": "有设计逻辑说明的高质量历史课件制作思路、史料学案、思维导图与讲评课模板。"
+    },
+    {
+      "slug": "textbook-studies",
+      "name": "教材与课标",
+      "group": "genre",
+      "tags": ["教材/课标"],
+      "definition": "统编教材修订解读、课标核心概念拆解以及教材编写意图与学术背景溯源。"
+    },
+    {
+      "slug": "papers-projects",
+      "name": "论文与课题",
+      "group": "genre",
+      "tags": ["论文/课题"],
+      "definition": "核心期刊历史教学论文精读、教研写作规范与教育科研课题实操方法。"
+    },
+    {
+      "slug": "new-books",
+      "name": "历史新书快递",
+      "group": "genre",
+      "tags": ["历史新书"],
+      "definition": "值得历史教师精读或用来拓展备课视野的史学新书速递、书评与核心论点提炼。"
+    },
+    {
+      "slug": "teaching-inspiration",
+      "name": "教学灵感与素材",
+      "group": "genre",
+      "tags": ["教学灵感", "史料/考古"],
+      "definition": "能激发课堂切入点的微观史案例、新鲜一手史料、纪录片线索与跨学科视角。"
+    },
+    {
+      "slug": "ai-digital-teaching",
+      "name": "AI 赋能历史教学",
+      "group": "genre",
+      "tags": ["AI/数字教学"],
+      "definition": "大模型辅助史料检索、互动课件生成、数字历史地图与智能讲评等实操教学工具。"
+    },
+    {
+      "slug": "edu-policy",
+      "name": "教育与考改政策",
+      "group": "genre",
+      "tags": ["教育政策"],
+      "definition": "中高考改革方案、课程方案调整、教材选用与历史学科教研政策动向。"
+    },
+    {
+      "slug": "senior-high",
+      "name": "高中历史",
+      "group": "field",
+      "tags": ["高中历史"],
+      "definition": "面向高中统编《中外历史纲要》与选择性必修课程的备课设计、课堂策略与选考备考。"
+    },
+    {
+      "slug": "gaokao",
+      "name": "新高考历史",
+      "group": "field",
+      "tags": ["新高考"],
+      "definition": "新高考各省市真题拆解、新情境命题趋势、开放性小论文评分标准与二轮复习专题。"
+    },
+    {
+      "slug": "junior-high",
+      "name": "初中历史",
+      "group": "field",
+      "tags": ["初中历史"],
+      "definition": "面向初中统编七至九年级历史教材的趣味情境设计、学案编写、跨学科活动与中考备考。"
+    },
+    {
+      "slug": "zhongkao",
+      "name": "中考历史",
+      "group": "field",
+      "tags": ["中考"],
+      "definition": "各地中考历史命题导向、开闭卷备考策略、素养立意情境题命制与讲评方案。"
+    },
+    {
+      "slug": "big-unit",
+      "name": "大单元教学",
+      "group": "field",
+      "tags": ["大单元教学"],
+      "definition": "围绕大概念重构单元目标、整合教材内容、设计进阶学习任务群的实践方案与案例。"
+    },
+    {
+      "slug": "historical-evidence",
+      "name": "史料实证",
+      "group": "field",
+      "tags": ["史料实证"],
+      "definition": "一手史料甄别、多元史料互证、课堂史料研习问题链设计与史料辨伪研究。"
+    },
+    {
+      "slug": "textbook-unified",
+      "name": "统编教材",
+      "group": "field",
+      "tags": ["统编教材"],
+      "definition": "统编初高中历史新教材版本修订对照、栏目使用策略、课文留白补充与疑难概念辨析。"
+    },
+    {
+      "slug": "ancient-china",
+      "name": "中国古代史",
+      "group": "field",
+      "tags": ["中国古代史"],
+      "definition": "先秦至明清政治制度、经济格局、民族交融、思想文化与考古发现相关的教学研究与素材。"
+    },
+    {
+      "slug": "modern-china",
+      "name": "中国近现代史",
+      "group": "field",
+      "tags": ["中国近现代史"],
+      "definition": "晚清民国至当代中国重大转折、救亡图存、现代化进程与档案史料的教学解析。"
+    },
+    {
+      "slug": "world-history",
+      "name": "世界史",
+      "group": "field",
+      "tags": ["世界史"],
+      "definition": "世界古代文明、全球航路开辟、工业革命、冷战与当代全球格局的教学设计与史学前沿。"
+    },
+    {
+      "slug": "interdisciplinary",
+      "name": "跨学科主题学习",
+      "group": "field",
+      "tags": ["跨学科"],
+      "definition": "落实新课标要求的史地政融合、文史互证、科技史与项目化学习（PBL）实践方案。"
+    },
+    {
+      "slug": "assessment-homework",
+      "name": "作业与教学评价",
+      "group": "field",
+      "tags": ["作业/评价"],
+      "definition": "素养导向的分层作业、表现性评价量规、单元检测试卷编研与学业质量水平落地。"
+    },
+    {
+      "slug": "project-grant",
+      "name": "课题申报与研究",
+      "group": "field",
+      "tags": ["课题申报"],
+      "definition": "省市及国家级教育科研课题选题指南、申报书撰写框架、开题论证与结题成果提炼。"
+    },
+    {
+      "slug": "museum-archaeology",
+      "name": "文博与考古资源",
+      "group": "field",
+      "tags": ["博物馆/文物", "史料/考古"],
+      "definition": "最新重大考古发掘、博物馆精品展讯、文物高清图录及“把博物馆带进历史课堂”的教学思路。"
+    },
+    {
+      "slug": "lishijiaoxue",
+      "name": "《历史教学》",
+      "group": "company",
+      "entityId": "lishijiaoxue",
+      "aliases": ["历史教学杂志"],
+      "definition": "历史教学领域核心期刊《历史教学》的当期目录、重点论文、教材史料辨析与命题研究文章。"
+    },
+    {
+      "slug": "cass-history",
+      "name": "中国历史研究院",
+      "group": "company",
+      "entityId": "cass-history",
+      "definition": "中国历史研究院发布的重大史学成果、权威历史辨析、学术动态与公开史料资源。"
+    },
+    {
+      "slug": "zhonghua",
+      "name": "中华书局",
+      "group": "company",
+      "entityId": "zhonghua",
+      "definition": "中华书局古籍整理、中国史权威专著、文史新书快递与书评荐读。"
+    },
     {
       "slug": "pep",
       "name": "人民教育出版社",
@@ -42,14 +225,6 @@
       "definition": "历史课程标准修订、基础教育课改政策、中高考改革文件与国家级教研部署。"
     },
     {
-      "slug": "lishijiaoxue",
-      "name": "《历史教学》",
-      "group": "company",
-      "entityId": "lishijiaoxue",
-      "aliases": ["历史教学杂志"],
-      "definition": "历史教学领域核心期刊《历史教学》的当期目录、重点论文、教材史料辨析与命题研究文章。"
-    },
-    {
       "slug": "zxlsjxck",
       "name": "《中学历史教学参考》",
       "group": "company",
@@ -63,20 +238,6 @@
       "group": "company",
       "entityId": "lsjxwt",
       "definition": "华东师大主办《历史教学问题》的学术研究、史学前沿融入中学教学及命题论文。"
-    },
-    {
-      "slug": "cass-history",
-      "name": "中国历史研究院",
-      "group": "company",
-      "entityId": "cass-history",
-      "definition": "中国历史研究院发布的重大史学成果、权威历史辨析、学术动态与公开史料资源。"
-    },
-    {
-      "slug": "zhonghua",
-      "name": "中华书局",
-      "group": "company",
-      "entityId": "zhonghua",
-      "definition": "中华书局古籍整理、中国史权威专著、文史新书快递与书评荐读。"
     },
     {
       "slug": "cp",
@@ -148,167 +309,6 @@
       "entityId": "ecnu-history",
       "aliases": ["华东师大历史系"],
       "definition": "华东师范大学历史学系的学术研究、历史教育硕士教研与中学历史教学讨论。"
-    },
-    {
-      "slug": "senior-high",
-      "name": "高中历史",
-      "group": "field",
-      "tags": ["高中历史"],
-      "definition": "面向高中统编《中外历史纲要》与选择性必修课程的备课设计、课堂策略与选考备考。"
-    },
-    {
-      "slug": "junior-high",
-      "name": "初中历史",
-      "group": "field",
-      "tags": ["初中历史"],
-      "definition": "面向初中统编七至九年级历史教材的趣味情境设计、学案编写、跨学科活动与中考备考。"
-    },
-    {
-      "slug": "gaokao",
-      "name": "新高考历史",
-      "group": "field",
-      "tags": ["新高考"],
-      "definition": "新高考各省市真题拆解、新情境命题趋势、开放性小论文评分标准与二轮复习专题。"
-    },
-    {
-      "slug": "zhongkao",
-      "name": "中考历史",
-      "group": "field",
-      "tags": ["中考"],
-      "definition": "各地中考历史命题导向、开闭卷备考策略、素养立意情境题命制与讲评方案。"
-    },
-    {
-      "slug": "big-unit",
-      "name": "大单元教学",
-      "group": "field",
-      "tags": ["大单元教学"],
-      "definition": "围绕大概念重构单元目标、整合教材内容、设计进阶学习任务群的实践方案与案例。"
-    },
-    {
-      "slug": "historical-evidence",
-      "name": "史料实证",
-      "group": "field",
-      "tags": ["史料实证"],
-      "definition": "一手史料甄别、多元史料互证、课堂史料研习问题链设计与史料辨伪研究。"
-    },
-    {
-      "slug": "ancient-china",
-      "name": "中国古代史",
-      "group": "field",
-      "tags": ["中国古代史"],
-      "definition": "先秦至明清政治制度、经济格局、民族交融、思想文化与考古发现相关的教学研究与素材。"
-    },
-    {
-      "slug": "modern-china",
-      "name": "中国近现代史",
-      "group": "field",
-      "tags": ["中国近现代史"],
-      "definition": "晚清民国至当代中国重大转折、救亡图存、现代化进程与档案史料的教学解析。"
-    },
-    {
-      "slug": "world-history",
-      "name": "世界史",
-      "group": "field",
-      "tags": ["世界史"],
-      "definition": "世界古代文明、全球航路开辟、工业革命、冷战与当代全球格局的教学设计与史学前沿。"
-    },
-    {
-      "slug": "interdisciplinary",
-      "name": "跨学科主题学习",
-      "group": "field",
-      "tags": ["跨学科"],
-      "definition": "落实新课标要求的史地政融合、文史互证、科技史与项目化学习（PBL）实践方案。"
-    },
-    {
-      "slug": "textbook-unified",
-      "name": "统编教材",
-      "group": "field",
-      "tags": ["统编教材"],
-      "definition": "统编初高中历史新教材版本修订对照、栏目使用策略、课文留白补充与疑难概念辨析。"
-    },
-    {
-      "slug": "assessment-homework",
-      "name": "作业与教学评价",
-      "group": "field",
-      "tags": ["作业/评价"],
-      "definition": "素养导向的分层作业、表现性评价量规、单元检测试卷编研与学业质量水平落地。"
-    },
-    {
-      "slug": "project-grant",
-      "name": "课题申报与研究",
-      "group": "field",
-      "tags": ["课题申报"],
-      "definition": "省市及国家级教育科研课题选题指南、申报书撰写框架、开题论证与结题成果提炼。"
-    },
-    {
-      "slug": "museum-archaeology",
-      "name": "文博与考古资源",
-      "group": "field",
-      "tags": ["博物馆/文物", "史料/考古"],
-      "definition": "最新重大考古发掘、博物馆精品展讯、文物高清图录及“把博物馆带进历史课堂”的教学思路。"
-    },
-    {
-      "slug": "lesson-designs",
-      "name": "教学设计",
-      "group": "genre",
-      "tags": ["教学设计"],
-      "definition": "结构完整、问题链清晰、可直接用于或改编进中学课堂的优质教案与公开课设计。"
-    },
-    {
-      "slug": "courseware-worksheets",
-      "name": "课件与学案",
-      "group": "genre",
-      "tags": ["课件/学案"],
-      "definition": "有设计逻辑说明的高质量历史课件制作思路、史料学案、思维导图与讲评课模板。"
-    },
-    {
-      "slug": "exam-studies",
-      "name": "命题研究",
-      "group": "genre",
-      "tags": ["命题研究"],
-      "definition": "中高考真题深度剖析、情境题命制技术、干扰项逻辑分析与备考复习方法论。"
-    },
-    {
-      "slug": "textbook-studies",
-      "name": "教材与课标",
-      "group": "genre",
-      "tags": ["教材/课标"],
-      "definition": "统编教材修订解读、课标核心概念拆解以及教材编写意图与学术背景溯源。"
-    },
-    {
-      "slug": "papers-projects",
-      "name": "论文与课题",
-      "group": "genre",
-      "tags": ["论文/课题"],
-      "definition": "核心期刊历史教学论文精读、教研写作规范与教育科研课题实操方法。"
-    },
-    {
-      "slug": "new-books",
-      "name": "历史新书快递",
-      "group": "genre",
-      "tags": ["历史新书"],
-      "definition": "值得历史教师精读或用来拓展备课视野的史学新书速递、书评与核心论点提炼。"
-    },
-    {
-      "slug": "teaching-inspiration",
-      "name": "教学灵感与素材",
-      "group": "genre",
-      "tags": ["教学灵感", "史料/考古"],
-      "definition": "能激发课堂切入点的微观史案例、新鲜一手史料、纪录片线索与跨学科视角。"
-    },
-    {
-      "slug": "ai-digital-teaching",
-      "name": "AI 赋能历史教学",
-      "group": "genre",
-      "tags": ["AI/数字教学"],
-      "definition": "大模型辅助史料检索、互动课件生成、数字历史地图与智能讲评等实操教学工具。"
-    },
-    {
-      "slug": "edu-policy",
-      "name": "教育与考改政策",
-      "group": "genre",
-      "tags": ["教育政策"],
-      "definition": "中高考改革方案、课程方案调整、教材选用与历史学科教研政策动向。"
     }
   ]
 }
