@@ -1,12 +1,12 @@
 {
-  "$comment": "由微信读书书架分组「张志高 - 公众号」导出的 38 个历史教学与文史教研公众号信源（已从微信读书链接自动解码出真实 WeWe-RSS MP_WXS_* 编号）。部署时将 WeWe-RSS 放在同一内网并在 .env 配置 PRIVATE_FEED_HOSTS=wewe-rss 即可直接抓取；所有信源默认关闭站内全文（site_fulltext: false）。",
+  "$comment": "由微信读书书架分组「张志高 - 公众号」导出的 38 个历史教学与文史教研公众号信源（已从微信读书链接自动解码出真实 we-mp-rss MP_WXS_* 编号）。部署时将 we-mp-rss 放在同一内网并在 .env 配置 PRIVATE_FEED_HOSTS=we-mp-rss 即可直接抓取；所有信源默认关闭站内全文（site_fulltext: false）。",
   "sources": [
     {
       "id": "wewe-cass-history",
-      "name": "中国历史研究院（WeWe-RSS）",
+      "name": "中国历史研究院（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3558902158.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3558902158.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -24,10 +24,10 @@
     },
     {
       "id": "wewe-lishijiaoxue",
-      "name": "历史教学编辑部（WeWe-RSS）",
+      "name": "历史教学编辑部（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3911697160.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3911697160.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -46,10 +46,10 @@
     },
     {
       "id": "wewe-zhonghua-1912",
-      "name": "中华书局1912（WeWe-RSS）",
+      "name": "中华书局1912（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3087332278.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3087332278.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -67,10 +67,10 @@
     },
     {
       "id": "wewe-dushu-magazine",
-      "name": "读书杂志（WeWe-RSS）",
+      "name": "读书杂志（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3078995034.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3078995034.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -89,10 +89,10 @@
     },
     {
       "id": "wewe-ccnu-journal",
-      "name": "华中师范大学学报人文社会科学版（WeWe-RSS）",
+      "name": "华中师范大学学报人文社会科学版（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3005509211.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3005509211.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -110,10 +110,10 @@
     },
     {
       "id": "wewe-cssn",
-      "name": "中国社会科学网（WeWe-RSS）",
+      "name": "中国社会科学网（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3084502314.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3084502314.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -131,10 +131,10 @@
     },
     {
       "id": "wewe-qstheory",
-      "name": "求是网（WeWe-RSS）",
+      "name": "求是网（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_2396456681.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_2396456681.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -152,10 +152,10 @@
     },
     {
       "id": "wewe-gjrwls",
-      "name": "国家人文历史（WeWe-RSS）",
+      "name": "国家人文历史（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_2390856064.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_2390856064.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -174,10 +174,10 @@
     },
     {
       "id": "wewe-historical-anthropology",
-      "name": "历史人类学（WeWe-RSS）",
+      "name": "历史人类学（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3084566258.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3084566258.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -196,10 +196,10 @@
     },
     {
       "id": "wewe-us-history-teaching",
-      "name": "美国史教学与研究（WeWe-RSS）",
+      "name": "美国史教学与研究（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3271603893.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3271603893.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -218,10 +218,10 @@
     },
     {
       "id": "wewe-frontier-social-science",
-      "name": "边疆社会科学（WeWe-RSS）",
+      "name": "边疆社会科学（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3242520352.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3242520352.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -240,10 +240,10 @@
     },
     {
       "id": "wewe-dh-digital-humanities",
-      "name": "DH数字人文（WeWe-RSS）",
+      "name": "DH数字人文（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3086832260.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3086832260.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -262,10 +262,10 @@
     },
     {
       "id": "wewe-pangyouhai-studio",
-      "name": "重庆市庞友海教学专家工作室（WeWe-RSS）",
+      "name": "重庆市庞友海教学专家工作室（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3514901369.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3514901369.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -284,10 +284,10 @@
     },
     {
       "id": "wewe-wanghuiqing-studio",
-      "name": "虢都史话 中原名师王慧卿工作室（WeWe-RSS）",
+      "name": "虢都史话 中原名师王慧卿工作室（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3867610278.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3867610278.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -306,10 +306,10 @@
     },
     {
       "id": "wewe-zhenggengbiao-studio",
-      "name": "郑耿标名师工作室（WeWe-RSS）",
+      "name": "郑耿标名师工作室（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3015720352.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3015720352.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -328,10 +328,10 @@
     },
     {
       "id": "wewe-changfu-studio",
-      "name": "长福工作室（WeWe-RSS）",
+      "name": "长福工作室（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3224074816.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3224074816.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -350,10 +350,10 @@
     },
     {
       "id": "wewe-bjnews-book-review",
-      "name": "新京报书评周刊（WeWe-RSS）",
+      "name": "新京报书评周刊（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_2395519783.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_2395519783.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -372,10 +372,10 @@
     },
     {
       "id": "wewe-thepaper-private-history",
-      "name": "澎湃私家历史（WeWe-RSS）",
+      "name": "澎湃私家历史（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3284110052.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3284110052.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -394,10 +394,10 @@
     },
     {
       "id": "wewe-zhongguoxuepai",
-      "name": "中国学派（WeWe-RSS）",
+      "name": "中国学派（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3085263641.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3085263641.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -416,10 +416,10 @@
     },
     {
       "id": "wewe-hist-research-newsletter",
-      "name": "历史学研究通讯（WeWe-RSS）",
+      "name": "历史学研究通讯（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3517226875.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3517226875.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -438,10 +438,10 @@
     },
     {
       "id": "wewe-historiography-frontier",
-      "name": "史学前沿观察（WeWe-RSS）",
+      "name": "史学前沿观察（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3250643290.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3250643290.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -460,10 +460,10 @@
     },
     {
       "id": "wewe-ai-history-teaching",
-      "name": "人工智能与中学历史教学探究（WeWe-RSS）",
+      "name": "人工智能与中学历史教学探究（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3632893744.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3632893744.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -482,10 +482,10 @@
     },
     {
       "id": "wewe-zxls-jyx",
-      "name": "中学历史教与学（WeWe-RSS）",
+      "name": "中学历史教与学（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3590297394.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3590297394.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -504,10 +504,10 @@
     },
     {
       "id": "wewe-gzls-jiaoyan",
-      "name": "高中历史教研（WeWe-RSS）",
+      "name": "高中历史教研（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3549632959.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3549632959.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -526,10 +526,10 @@
     },
     {
       "id": "wewe-lsjx-yantao",
-      "name": "历史教学研讨（WeWe-RSS）",
+      "name": "历史教学研讨（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3940277657.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3940277657.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -548,10 +548,10 @@
     },
     {
       "id": "wewe-structured-teaching",
-      "name": "结构化教学研究（WeWe-RSS）",
+      "name": "结构化教学研究（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3072587096.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3072587096.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -570,10 +570,10 @@
     },
     {
       "id": "wewe-shihaifanzhou",
-      "name": "史海泛舟话教学（WeWe-RSS）",
+      "name": "史海泛舟话教学（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3576824890.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3576824890.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -592,10 +592,10 @@
     },
     {
       "id": "wewe-jiaoxueoude",
-      "name": "教学偶得（WeWe-RSS）",
+      "name": "教学偶得（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3927633700.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3927633700.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -614,10 +614,10 @@
     },
     {
       "id": "wewe-anxin-lishi",
-      "name": "安心历史（WeWe-RSS）",
+      "name": "安心历史（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3917508240.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3917508240.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -636,10 +636,10 @@
     },
     {
       "id": "wewe-guoguo-history",
-      "name": "蝈蝈历史工作坊（WeWe-RSS）",
+      "name": "蝈蝈历史工作坊（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3575072017.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3575072017.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -658,10 +658,10 @@
     },
     {
       "id": "wewe-lishi-dajiaoya",
-      "name": "历史x大脚丫（WeWe-RSS）",
+      "name": "历史x大脚丫（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3519479847.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3519479847.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -680,10 +680,10 @@
     },
     {
       "id": "wewe-liusiyuan-daka",
-      "name": "刘思远师者打卡集录（WeWe-RSS）",
+      "name": "刘思远师者打卡集录（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3554276884.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3554276884.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -702,10 +702,10 @@
     },
     {
       "id": "wewe-zhangfan-history",
-      "name": "张帆讲历史（WeWe-RSS）",
+      "name": "张帆讲历史（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3248754491.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3248754491.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -724,10 +724,10 @@
     },
     {
       "id": "wewe-fumingshuoshi",
-      "name": "福明说史（WeWe-RSS）",
+      "name": "福明说史（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3885023738.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3885023738.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -746,10 +746,10 @@
     },
     {
       "id": "wewe-sanmu-lishi",
-      "name": "三木历史（WeWe-RSS）",
+      "name": "三木历史（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3012774006.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3012774006.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -768,10 +768,10 @@
     },
     {
       "id": "wewe-lishiyuandi",
-      "name": "历史园地（WeWe-RSS）",
+      "name": "历史园地（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3550309936.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3550309936.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -790,10 +790,10 @@
     },
     {
       "id": "wewe-wenshibanjuan",
-      "name": "文史半卷（WeWe-RSS）",
+      "name": "文史半卷（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3699144250.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3699144250.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -812,10 +812,10 @@
     },
     {
       "id": "wewe-yirinan",
-      "name": "一日难（WeWe-RSS）",
+      "name": "一日难（we-mp-rss）",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3520940344.atom",
+        "feedUrl": "http://we-mp-rss:8001/feed/MP_WXS_3520940344.rss",
         "_aihot": {
           "initialBackfillLimit": 8
         }

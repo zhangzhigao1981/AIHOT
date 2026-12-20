@@ -1,0 +1,25 @@
+# 配合 docker-compose.yml 一起启动 we-mp-rss（直连微信公众平台生成公众号 RSS，不依赖第三方中转）：
+#   docker compose -f docker-compose.yml -f docker-compose.wemp.yml up -d
+#
+# .env 中请设置：
+#   PRIVATE_FEED_HOSTS=we-mp-rss
+#   WEMP_PASSWORD=<高强度管理员密码>
+
+services:
+  we-mp-rss:
+    image: ghcr.io/rachelos/we-mp-rss:latest
+    restart: unless-stopped
+    ports:
+      - "${WEMP_PORT:-8001}:8001"
+    environment:
+      USERNAME: ${WEMP_USERNAME:-admin}
+      PASSWORD: ${WEMP_PASSWORD:-admin@123}
+      RSS_FULL_CONTEXT: "True"
+      GATHER.CONTENT: "True"
+      GATHER.CONTENT_AUTO_CHECK: "True"
+      TZ: Asia/Shanghai
+    volumes:
+      - wemp-data:/app/data
+
+volumes:
+  wemp-data: {}
