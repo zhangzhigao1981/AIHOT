@@ -45,8 +45,8 @@ export const CATEGORIES = [
   {
     key: "books-inspiration",
     tagColor: "green",
-    label: "新书灵感",
-    feedLabel: "历史新书与教学灵感",
+    label: "新书快递",
+    feedLabel: "历史新书快递与教学灵感",
     section: "新书快递与教学灵感",
     guide: "历史新书快递、高水准史学书评荐读、重要考古新发现、博物馆特展与文博资源，以及可转化为课堂导入、史料探究或跨学科切入点的史学随笔与教学灵感。",
     commentary: true,
