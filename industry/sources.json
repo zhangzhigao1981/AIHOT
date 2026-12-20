@@ -1,276 +1,359 @@
 {
-  "$comment": "示范信源：首次启动时导入（scripts/seed.ts），已存在的不会被覆盖。之后在后台“信源”里新建、修改和暂停。字段说明见 docs/customize.md。",
+  "$comment": "由微信读书书架分组「张志高 - 公众号」导出的 38 个历史教学与文史教研公众号信源（已从微信读书链接自动解码出真实 WeWe-RSS MP_WXS_* 编号）。部署时将 WeWe-RSS 放在同一内网并在 .env 配置 PRIVATE_FEED_HOSTS=wewe-rss 即可直接抓取；所有信源默认关闭站内全文（site_fulltext: false）。",
   "sources": [
     {
-      "id": "rss-openai-news",
-      "name": "OpenAI News",
+      "id": "wewe-cass-history",
+      "name": "中国历史研究院（WeWe-RSS）",
       "kind": "rss",
       "config": {
-        "feedUrl": "https://openai.com/news/rss.xml",
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3558902158.atom",
         "_aihot": {
           "initialBackfillLimit": 8
         }
       },
       "tier": "T1",
-      "owner_entity_id": "openai",
+      "owner_entity_id": "cass-history",
       "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "官方"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-google-deepmind",
-      "name": "Google DeepMind",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://deepmind.google/blog/rss.xml",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T1",
-      "owner_entity_id": "google",
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "官方"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-google-research",
-      "name": "Google Research",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://research.google/blog/rss/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T1",
-      "owner_entity_id": "google",
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
+      "interval_minutes": 180,
       "tags": [
         "官方",
-        "研究"
+        "史料/考古"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-hugging-face",
-      "name": "Hugging Face Blog",
+      "id": "wewe-lishijiaoxue",
+      "name": "历史教学编辑部（WeWe-RSS）",
       "kind": "rss",
       "config": {
-        "feedUrl": "https://huggingface.co/blog/feed.xml",
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3911697160.atom",
         "_aihot": {
           "initialBackfillLimit": 8
         }
       },
-      "tier": "T1",
-      "owner_entity_id": "hugging-face",
+      "tier": "T1_5",
+      "owner_entity_id": "lishijiaoxue",
       "participation_mode": "editorial",
-      "interval_minutes": 120,
+      "interval_minutes": 180,
       "tags": [
-        "官方",
-        "开源"
+        "期刊",
+        "论文/课题",
+        "教学设计"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-microsoft-research",
-      "name": "Microsoft Research",
+      "id": "wewe-zhonghua-1912",
+      "name": "中华书局1912（WeWe-RSS）",
       "kind": "rss",
       "config": {
-        "feedUrl": "https://www.microsoft.com/en-us/research/feed/",
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3087332278.atom",
         "_aihot": {
           "initialBackfillLimit": 8
         }
       },
-      "tier": "T1",
-      "owner_entity_id": "microsoft",
+      "tier": "T1_5",
+      "owner_entity_id": "zhonghua",
       "participation_mode": "editorial",
-      "interval_minutes": 120,
+      "interval_minutes": 180,
       "tags": [
-        "官方",
-        "研究"
+        "出版社",
+        "历史新书"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-nvidia-blog",
-      "name": "NVIDIA Blog",
+      "id": "wewe-dushu-magazine",
+      "name": "读书杂志（WeWe-RSS）",
       "kind": "rss",
       "config": {
-        "feedUrl": "https://blogs.nvidia.com/feed/",
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3078995034.atom",
         "_aihot": {
           "initialBackfillLimit": 8
         }
       },
-      "tier": "T1",
-      "owner_entity_id": "nvidia",
+      "tier": "T1_5",
+      "owner_entity_id": "sdx",
       "participation_mode": "editorial",
-      "interval_minutes": 120,
+      "interval_minutes": 240,
       "tags": [
-        "官方"
+        "期刊",
+        "历史新书",
+        "教学灵感"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-aws-ml",
-      "name": "AWS Machine Learning Blog",
+      "id": "wewe-ccnu-journal",
+      "name": "华中师范大学学报人文社会科学版（WeWe-RSS）",
       "kind": "rss",
       "config": {
-        "feedUrl": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3005509211.atom",
         "_aihot": {
           "initialBackfillLimit": 8
         }
       },
-      "tier": "T1",
+      "tier": "T1_5",
       "owner_entity_id": null,
       "participation_mode": "editorial",
-      "interval_minutes": 120,
+      "interval_minutes": 240,
       "tags": [
-        "官方",
-        "教程"
+        "期刊",
+        "论文/课题"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-github-ai",
-      "name": "GitHub Blog · AI & ML",
+      "id": "wewe-cssn",
+      "name": "中国社会科学网（WeWe-RSS）",
       "kind": "rss",
       "config": {
-        "feedUrl": "https://github.blog/ai-and-ml/feed/",
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3084502314.atom",
         "_aihot": {
           "initialBackfillLimit": 8
         }
       },
-      "tier": "T1",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "官方"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-mistral",
-      "name": "Mistral AI",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://mistral.ai/news/rss",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T1",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "官方"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-bair",
-      "name": "Berkeley AI Research",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://bair.berkeley.edu/blog/feed.xml",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T1",
+      "tier": "T1_5",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 180,
       "tags": [
-        "研究"
+        "学术",
+        "论文/课题"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-the-verge-ai",
-      "name": "The Verge · AI",
+      "id": "wewe-qstheory",
+      "name": "求是网（WeWe-RSS）",
       "kind": "rss",
       "config": {
-        "feedUrl": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_2396456681.atom",
         "_aihot": {
           "initialBackfillLimit": 8
         }
       },
-      "tier": "T2",
+      "tier": "T1_5",
       "owner_entity_id": null,
       "participation_mode": "editorial",
-      "interval_minutes": 60,
+      "interval_minutes": 240,
       "tags": [
-        "媒体"
+        "官方",
+        "教育政策"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-techcrunch-ai",
-      "name": "TechCrunch · AI",
+      "id": "wewe-gjrwls",
+      "name": "国家人文历史（WeWe-RSS）",
       "kind": "rss",
       "config": {
-        "feedUrl": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_2390856064.atom",
         "_aihot": {
           "initialBackfillLimit": 8
         }
       },
-      "tier": "T2",
+      "tier": "T1_5",
       "owner_entity_id": null,
       "participation_mode": "editorial",
-      "interval_minutes": 60,
+      "interval_minutes": 180,
       "tags": [
-        "媒体"
+        "期刊",
+        "教学灵感",
+        "史料/考古"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-ars-technica-ai",
-      "name": "Ars Technica · AI",
+      "id": "wewe-historical-anthropology",
+      "name": "历史人类学（WeWe-RSS）",
       "kind": "rss",
       "config": {
-        "feedUrl": "https://arstechnica.com/ai/feed/",
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3084566258.atom",
         "_aihot": {
           "initialBackfillLimit": 8
         }
       },
-      "tier": "T2",
+      "tier": "T1_5",
       "owner_entity_id": null,
       "participation_mode": "editorial",
-      "interval_minutes": 60,
+      "interval_minutes": 240,
       "tags": [
-        "媒体"
+        "学术",
+        "论文/课题",
+        "史料/考古"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-mit-tech-review-ai",
-      "name": "MIT Technology Review · AI",
+      "id": "wewe-us-history-teaching",
+      "name": "美国史教学与研究（WeWe-RSS）",
       "kind": "rss",
       "config": {
-        "feedUrl": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3271603893.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "学术",
+        "世界史",
+        "论文/课题"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-frontier-social-science",
+      "name": "边疆社会科学（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3242520352.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "学术",
+        "论文/课题",
+        "史料/考古"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-dh-digital-humanities",
+      "name": "DH数字人文（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3086832260.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "学术",
+        "AI/数字教学",
+        "史料/考古"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-pangyouhai-studio",
+      "name": "重庆市庞友海教学专家工作室（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3514901369.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "名师工作室",
+        "教学设计",
+        "命题研究"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-wanghuiqing-studio",
+      "name": "虢都史话 中原名师王慧卿工作室（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3867610278.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "名师工作室",
+        "教学设计",
+        "教材/课标"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-zhenggengbiao-studio",
+      "name": "郑耿标名师工作室（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3015720352.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "名师工作室",
+        "教学设计",
+        "命题研究"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-changfu-studio",
+      "name": "长福工作室（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3224074816.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "名师工作室",
+        "教学设计",
+        "教研观点"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-bjnews-book-review",
+      "name": "新京报书评周刊（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_2395519783.atom",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -280,37 +363,19 @@
       "participation_mode": "editorial",
       "interval_minutes": 120,
       "tags": [
-        "媒体"
+        "媒体",
+        "历史新书",
+        "教学灵感"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-the-decoder",
-      "name": "The Decoder",
+      "id": "wewe-thepaper-private-history",
+      "name": "澎湃私家历史（WeWe-RSS）",
       "kind": "rss",
       "config": {
-        "feedUrl": "https://the-decoder.com/feed/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 60,
-      "tags": [
-        "媒体"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-simon-willison",
-      "name": "Simon Willison",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://simonwillison.net/atom/everything/",
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3284110052.atom",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -320,17 +385,19 @@
       "participation_mode": "editorial",
       "interval_minutes": 120,
       "tags": [
-        "个人"
+        "媒体",
+        "史料/考古",
+        "教学灵感"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-import-ai",
-      "name": "Import AI",
+      "id": "wewe-zhongguoxuepai",
+      "name": "中国学派（WeWe-RSS）",
       "kind": "rss",
       "config": {
-        "feedUrl": "https://importai.substack.com/feed",
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3085263641.atom",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -340,18 +407,19 @@
       "participation_mode": "editorial",
       "interval_minutes": 180,
       "tags": [
-        "个人",
-        "周刊"
+        "学术",
+        "历史新书",
+        "教学灵感"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
-      "id": "rss-latent-space",
-      "name": "Latent Space",
+      "id": "wewe-hist-research-newsletter",
+      "name": "历史学研究通讯（WeWe-RSS）",
       "kind": "rss",
       "config": {
-        "feedUrl": "https://www.latent.space/feed",
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3517226875.atom",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -361,7 +429,405 @@
       "participation_mode": "editorial",
       "interval_minutes": 180,
       "tags": [
-        "个人"
+        "学术",
+        "史料/考古",
+        "历史新书"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-historiography-frontier",
+      "name": "史学前沿观察（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3250643290.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "学术",
+        "史料/考古",
+        "历史新书"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-ai-history-teaching",
+      "name": "人工智能与中学历史教学探究（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3632893744.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "公众号",
+        "AI/数字教学",
+        "教学设计"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-zxls-jyx",
+      "name": "中学历史教与学（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3590297394.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "公众号",
+        "教学设计",
+        "命题研究"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-gzls-jiaoyan",
+      "name": "高中历史教研（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3549632959.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "公众号",
+        "高中历史",
+        "命题研究"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-lsjx-yantao",
+      "name": "历史教学研讨（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3940277657.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "公众号",
+        "教学设计",
+        "教材/课标"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-structured-teaching",
+      "name": "结构化教学研究（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3072587096.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "公众号",
+        "教学设计",
+        "大单元教学"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-shihaifanzhou",
+      "name": "史海泛舟话教学（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3576824890.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "公众号",
+        "教学设计",
+        "教材/课标"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-jiaoxueoude",
+      "name": "教学偶得（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3927633700.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "公众号",
+        "教学设计",
+        "教研观点"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-anxin-lishi",
+      "name": "安心历史（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3917508240.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "公众号",
+        "教学设计",
+        "命题研究"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-guoguo-history",
+      "name": "蝈蝈历史工作坊（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3575072017.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "公众号",
+        "教学设计",
+        "课件/学案"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-lishi-dajiaoya",
+      "name": "历史x大脚丫（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3519479847.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "公众号",
+        "教学设计",
+        "教学灵感"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-liusiyuan-daka",
+      "name": "刘思远师者打卡集录（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3554276884.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "公众号",
+        "教学设计",
+        "教研观点"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-zhangfan-history",
+      "name": "张帆讲历史（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3248754491.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "公众号",
+        "教材/课标",
+        "中国古代史"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-fumingshuoshi",
+      "name": "福明说史（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3885023738.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "公众号",
+        "教材/课标",
+        "教学灵感"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-sanmu-lishi",
+      "name": "三木历史（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3012774006.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "公众号",
+        "教学设计",
+        "命题研究"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-lishiyuandi",
+      "name": "历史园地（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3550309936.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "公众号",
+        "教学设计",
+        "教材/课标"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-wenshibanjuan",
+      "name": "文史半卷（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3699144250.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "公众号",
+        "历史新书",
+        "教学灵感"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "wewe-yirinan",
+      "name": "一日难（WeWe-RSS）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://wewe-rss:4000/feeds/MP_WXS_3520940344.atom",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "公众号",
+        "教研观点",
+        "教学灵感"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false

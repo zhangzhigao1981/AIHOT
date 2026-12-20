@@ -1,0 +1,25 @@
+# 配合 docker-compose.yml 一起启动 WeWe-RSS（微信读书公众号转 RSS）：
+#   docker compose -f docker-compose.yml -f docker-compose.wewe.yml up -d --build
+#
+# .env 中请设置：
+#   PRIVATE_FEED_HOSTS=wewe-rss
+#   WEWE_AUTH_CODE=<随机授权码>
+
+services:
+  wewe-rss:
+    image: cooderl/wewe-rss-sqlite:latest
+    restart: unless-stopped
+    ports:
+      - "${WEWE_PORT:-4000}:4000"
+    environment:
+      DATABASE_TYPE: sqlite
+      DATABASE_URL: file:../data/wewe-rss.db
+      AUTH_CODE: ${WEWE_AUTH_CODE:-change-me-wewe-auth}
+      FEED_MODE: fulltext
+      MAX_REQUEST_PER_MINUTE: "60"
+      TZ: Asia/Shanghai
+    volumes:
+      - wewe-data:/app/data
+
+volumes:
+  wewe-data: {}

@@ -52,89 +52,87 @@ async function members(slug: string): Promise<string[]> {
 }
 
 test("a company topic takes the articles about it, not the ones that only mention it", async () => {
-  const about = await report({ at: hoursAgo(30), title: `Claude Code 推出插件 ${T}`, subjects: ["anthropic"] });
-  const product = await report({ at: hoursAgo(31), title: `Sonnet 新版上线 ${T}`, subjects: ["anthropic"] });
-  const english = await report({ at: hoursAgo(32), title: `新模型发布 ${T}`, originalTitle: `Anthropic launches a model ${T}`, subjects: ["anthropic", "openai"] });
-  const subpoena = await report({ at: hoursAgo(33), title: `加州检察长向 OpenAI 发出传票 ${T}`, subjects: ["openai", "anthropic", "hugging-face"] });
-  const lowerCase = await report({ at: hoursAgo(34), title: `openai 公布新的安全框架 ${T}`, subjects: ["openai", "anthropic"] });
-  const pact = await report({ at: hoursAgo(35), title: `二十余家科技公司签署安全协议 ${T}`, subjects: ["openai", "anthropic", "google"] });
-  const metadata = await report({ at: hoursAgo(36), title: `Metadata 标准发布，OpenAI 参与 ${T}`, subjects: ["meta", "openai"] });
-  const adjacent = await report({ at: hoursAgo(37), title: `发布Meta的新模型 ${T}`, subjects: ["meta", "openai"] });
-  const headline = await report({ at: hoursAgo(38), title: `Anthropic 被一篇盘点提到 ${T}`, subjects: ["google"] });
-  const agent = await report({ at: hoursAgo(39), title: `智能体框架发布 ${T}`, tags: ["Agent"] });
+  const about = await report({ at: hoursAgo(30), title: `《历史教学》刊发大单元专题 ${T}`, subjects: ["lishijiaoxue"] });
+  const product = await report({ at: hoursAgo(31), title: `历史教学社发布2026年征稿启事 ${T}`, subjects: ["lishijiaoxue"] });
+  const english = await report({ at: hoursAgo(32), title: `核心期刊联合研讨会 ${T}`, originalTitle: `历史教学社与人教社联合举办研讨会 ${T}`, subjects: ["lishijiaoxue", "pep"] });
+  const subpoena = await report({ at: hoursAgo(33), title: `人民教育出版社发布高中历史新教材勘误 ${T}`, subjects: ["pep", "lishijiaoxue", "zhonghua"] });
+  const lowerCase = await report({ at: hoursAgo(34), title: `人教社公布统编历史教材培训安排 ${T}`, subjects: ["pep", "lishijiaoxue"] });
+  const pact = await report({ at: hoursAgo(35), title: `多家教研机构联合发布历史教研倡议 ${T}`, subjects: ["pep", "lishijiaoxue", "neea"] });
+  const metadata = await report({ at: hoursAgo(36), title: `非国博相关报道，人教社参与 ${T}`, subjects: ["chnmuseum", "pep"] });
+  const adjacent = await report({ at: hoursAgo(37), title: `国家博物馆推出先秦文物特展 ${T}`, subjects: ["chnmuseum", "pep"] });
+  const headline = await report({ at: hoursAgo(38), title: `《历史教学》被一篇盘点提到 ${T}`, subjects: ["neea"] });
+  const bigUnit = await report({ at: hoursAgo(39), title: `大单元教学实践框架发布 ${T}`, tags: ["大单元教学"] });
 
-  const anthropic = await members("anthropic");
-  for (const id of [about, product, english]) assert.ok(anthropic.includes(id), "about Anthropic");
-  for (const id of [subpoena, lowerCase, pact, headline]) assert.ok(!anthropic.includes(id), "only mentions Anthropic");
-  const openai = await members("openai");
-  for (const id of [subpoena, lowerCase, metadata]) assert.ok(openai.includes(id), "about OpenAI");
-  for (const id of [english, pact]) assert.ok(!openai.includes(id), "only mentions OpenAI");
-  const meta = await members("meta");
-  assert.ok(meta.includes(adjacent), "Meta next to Chinese text");
-  assert.ok(!meta.includes(metadata), "Metadata is not Meta");
-  assert.ok((await members("agent")).includes(agent), "a technical direction takes its tag");
+  const lishijiaoxue = await members("lishijiaoxue");
+  for (const id of [about, product, english]) assert.ok(lishijiaoxue.includes(id), "about 历史教学");
+  for (const id of [subpoena, lowerCase, pact, headline]) assert.ok(!lishijiaoxue.includes(id), "only mentions 历史教学");
+  const pep = await members("pep");
+  for (const id of [subpoena, lowerCase, metadata]) assert.ok(pep.includes(id), "about 人教社");
+  for (const id of [english, pact]) assert.ok(!pep.includes(id), "only mentions 人教社");
+  const museum = await members("chnmuseum");
+  assert.ok(museum.includes(adjacent), "国博 named in title");
+  assert.ok(!museum.includes(metadata), "not about 国博");
+  assert.ok((await members("big-unit")).includes(bigUnit), "a field topic takes its tag");
 
   // The article page names the topics it belongs to.
   const topicsOf = async (id: string) => {
     const res = await app.inject({ method: "GET", url: `/api/site/items/${id}` });
     return (JSON.parse(res.body) as { topics: Array<{ slug: string }> }).topics.map((t) => t.slug);
   };
-  assert.deepEqual(await topicsOf(about), ["anthropic", "model-releases"]);
-  assert.deepEqual(await topicsOf(subpoena), ["openai", "model-releases"]);
-  assert.deepEqual(await topicsOf(pact), ["model-releases"]);
-  assert.deepEqual(await topicsOf(agent), ["agent", "model-releases"]);
+  assert.deepEqual(await topicsOf(about), ["lishijiaoxue", "lesson-designs"]);
+  assert.deepEqual(await topicsOf(subpoena), ["pep", "lesson-designs"]);
+  assert.deepEqual(await topicsOf(pact), ["lesson-designs"]);
+  assert.deepEqual(await topicsOf(bigUnit), ["big-unit", "lesson-designs"]);
 });
 
 test("an article page says which of its tags are a topic's own", async () => {
-  // A direction's or a form's tags, and the tag cards show for a company (its subject tag is never shown).
-  const id = await report({ at: hoursAgo(3), title: `Anthropic 开源智能体框架 ${T}`, subjects: ["anthropic", "openai"], tags: ["Agent", "开源/仓库", "Anthropic", "OpenAI", "框架"] });
+  const id = await report({ at: hoursAgo(3), title: `《历史教学》刊发大单元史料实证专题 ${T}`, subjects: ["lishijiaoxue", "pep"], tags: ["大单元教学", "史料实证", "《历史教学》", "人民教育出版社", "自定义词"] });
   const res = await app.inject({ method: "GET", url: `/api/site/items/${id}` });
   const body = JSON.parse(res.body) as { tags: string[]; tagTopics: Record<string, string>; topics: Array<{ slug: string }> };
-  assert.deepEqual(body.tags, ["模型发布", "Agent", "开源/仓库", "Anthropic", "OpenAI", "框架"]);
-  assert.deepEqual(body.tagTopics, { "模型发布": "model-releases", Agent: "agent", "开源/仓库": "open-source", Anthropic: "anthropic", OpenAI: "openai" });
-  // The company its title does not name is a topic of the tag, not of the article.
-  assert.deepEqual(body.topics.map((t) => t.slug), ["anthropic", "agent", "open-source", "model-releases"]);
+  assert.deepEqual(body.tags, ["教学设计", "大单元教学", "史料实证", "《历史教学》", "人民教育出版社", "自定义词"]);
+  assert.deepEqual(body.tagTopics, { "教学设计": "lesson-designs", "大单元教学": "big-unit", "史料实证": "historical-evidence", "《历史教学》": "lishijiaoxue", "人民教育出版社": "pep" });
+  assert.deepEqual(body.topics.map((t) => t.slug), ["lishijiaoxue", "big-unit", "historical-evidence", "lesson-designs"]);
 });
 
 test("renaming a company topic keeps its old full name usable for search", async () => {
-  const id = await report({at: hoursAgo(2), title: `Kimi 新模型上线 ${T}`, subjects: ['kimi'], selected: false});
-  for (const query of ['Kimi / 月之暗面', '月之暗面 / Kimi']) {
+  const id = await report({at: hoursAgo(2), title: `三联书店历史新书速递 ${T}`, subjects: ['sdx'], selected: false});
+  for (const query of ['生活·读书·新知三联书店', '三联书店']) {
     const res = await app.inject({method: 'GET', url: `/api/site/pool?q=${encodeURIComponent(query)}`});
     assert.equal(res.statusCode, 200);
-    assert.ok(ids(JSON.parse(res.body).items).includes(id), 'full company names must still find subject-tagged reports');
+    assert.ok(ids(JSON.parse(res.body).items).includes(id), 'full organization names must still find subject-tagged reports');
   }
 });
 
 test("a story page names the topics of its reports", async () => {
-  const launch = await story(`智能体框架 V2 发布 ${T}`);
-  await report({ source: OFFICIAL, at: hoursAgo(26), title: `智能体框架 V2 发布 ${T}`, tags: ["Agent"], fact: await fact(launch.id, "发布 V2") });
-  assert.deepEqual(await topicsOfStory(launch.id), [{ slug: "agent", name: "Agent 智能体" }, { slug: "model-releases", name: "模型发布" }]);
+  const launch = await story(`大单元教学新方案发布 ${T}`);
+  await report({ source: OFFICIAL, at: hoursAgo(26), title: `大单元教学新方案发布 ${T}`, tags: ["大单元教学"], fact: await fact(launch.id, "发布大单元方案") });
+  assert.deepEqual(await topicsOfStory(launch.id), [{ slug: "big-unit", name: "大单元教学" }, { slug: "lesson-designs", name: "教学设计" }]);
 });
 
 test("withdrawn articles stay out of lists and counts", async () => {
-  const kept = await report({ at: hoursAgo(5), title: `Kimi 发布新模型 ${T}`, subjects: ["kimi"] });
-  const withdrawn = await report({ at: hoursAgo(4), title: `Kimi 撤回的消息 ${T}`, subjects: ["kimi"] });
+  const kept = await report({ at: hoursAgo(5), title: `三联书店发布历史新书 ${T}`, subjects: ["sdx"] });
+  const withdrawn = await report({ at: hoursAgo(4), title: `三联书店撤回的消息 ${T}`, subjects: ["sdx"] });
   await sql`UPDATE publications SET visibility = 'withdrawn' WHERE article_id = ${withdrawn}`;
 
-  const data = await page("kimi");
+  const data = await page("sdx");
   assert.deepEqual(ids(data.items), [kept]);
   assert.equal(data.topic.total, 1);
-  const summary = (await listTopicSummaries()).topics.find((t) => t.slug === "kimi")!;
-  assert.equal(summary.latest?.title, `Kimi 发布新模型 ${T}`, "the index shows the newest public article");
+  const summary = (await listTopicSummaries()).topics.find((t) => t.slug === "sdx")!;
+  assert.equal(summary.latest?.title, `三联书店发布历史新书 ${T}`, "the index shows the newest public article");
 });
 
 // A page past the end once had content: as a topic's pages shrink, its address leads to the last page, for
 // now only (307), since the page comes back as the topic grows; a permanent redirect would outlive it.
 test("every topic has a page; unknown topics have none, and a page past the end leads to the last one", async () => {
-  const empty = await page("cursor");
+  const empty = await page("cp");
   assert.equal(empty.topic.indexable, false, "a topic without content is not indexed");
   assert.deepEqual(empty.items, []);
   assert.equal(await loadTopicPage("not-a-topic", 1, new Date()), null);
-  assert.equal(await loadTopicPage("cursor", 2, new Date()), null);
+  assert.equal(await loadTopicPage("cp", 2, new Date()), null);
   for (const base of ["/api/site", ...(ENGLISH ? ["/api/site/en"] : [])]) {
-    const past = await app.inject({ method: "GET", url: `${base}/topics/cursor?page=2` });
+    const past = await app.inject({ method: "GET", url: `${base}/topics/cp?page=2` });
     assert.equal(past.statusCode, 307, "for now, not for good");
-    assert.equal(past.headers.location, `${base}/topics/cursor?page=1`);
+    assert.equal(past.headers.location, `${base}/topics/cp?page=1`);
     assert.deepEqual(JSON.parse(past.body), { mergedInto: "1" });
     assert.equal((await app.inject({ method: "GET", url: `${base}/topics/not-a-topic?page=2` })).statusCode, 404);
   }
@@ -155,27 +153,27 @@ test("a topic page shows an event's day as one row, led and counted as home lead
     // 10:00 Beijing three days ago and the hours after it: one Beijing day.
     const base = beijingMidnight(beijingDate(new Date(Date.now() - 3 * 86_400_000))).getTime() + 10 * 3600_000;
     const at = (h: number) => new Date(base + h * 3600_000);
-    const zhipu = (title: string) => ({ title: `${title} ${T}`, subjects: ["zhipu"] });
+    const zhonghua = (title: string) => ({ title: `${title} ${T}`, subjects: ["zhonghua"] });
     // An event the topic keeps whole: the launch (two sources), its listing, and the owner's article on the launch.
-    const whole = await story(`GLM ${T}`);
+    const whole = await story(`中华书局新书 ${T}`);
     const launch = await fact(whole.id, "launch"), listing = await fact(whole.id, "listing");
-    const released = await report({ ...zhipu("智谱发布 GLM-6"), source: OFFICIAL, at: at(0), fact: launch });
-    const covered = await report({ ...zhipu("智谱 GLM-6 上线"), at: at(1), fact: launch });
-    const listed = await report({ ...zhipu("智谱 GLM-6 上架第三方平台"), at: at(2), fact: listing });
-    const reviewed = await report({ ...zhipu("实测智谱 GLM-6"), source: own, at: at(3), fact: launch });
+    const released = await report({ ...zhonghua("中华书局出版新点校本史记"), source: OFFICIAL, at: at(0), fact: launch });
+    const covered = await report({ ...zhonghua("中华书局点校本史记上市"), at: at(1), fact: launch });
+    const listed = await report({ ...zhonghua("中华书局新书入驻微信读书"), at: at(2), fact: listing });
+    const reviewed = await report({ ...zhonghua("精读中华书局新版点校本"), source: own, at: at(3), fact: launch });
     // An event the topic keeps part of: home leads that day with a fact outside the topic.
-    const partial = await story(`Gemini ${T}`);
-    const big = await fact(partial.id, "google"), small = await fact(partial.id, "zhipu");
-    const google = await report({ title: `Google 发布 Gemini 新版 ${T}`, subjects: ["google"], source: OFFICIAL, at: at(4), fact: big });
-    await report({ title: `Gemini 新版上线 ${T}`, subjects: ["google"], at: at(5), fact: big });
-    const joined = await report({ ...zhipu("智谱接入 Gemini 新版"), at: at(6), fact: small });
+    const partial = await story(`考试院评析 ${T}`);
+    const big = await fact(partial.id, "neea"), small = await fact(partial.id, "zhonghua");
+    const neea = await report({ title: `教育部教育考试院发布真题评析 ${T}`, subjects: ["neea"], source: OFFICIAL, at: at(4), fact: big });
+    await report({ title: `真题评析全文解读 ${T}`, subjects: ["neea"], at: at(5), fact: big });
+    const joined = await report({ ...zhonghua("中华书局配合真题评析推出延伸书单"), at: at(6), fact: small });
     // Reports of other days, one row each: 21 seats in 20 rows, one page as rows (two as seats were).
-    for (let i = 1; i <= 17; i++) await report({ ...zhipu(`智谱动态 ${i}`), at: at(-24 * i) });
+    for (let i = 1; i <= 17; i++) await report({ ...zhonghua(`中华书局书讯 ${i}`), at: at(-24 * i) });
 
-    const first = await page("zhipu");
+    const first = await page("zhonghua");
     const rows = new Map<string, TopicPageRow>();
     for (let p = 1; p <= first.pageCount; p++) {
-      const data = p === 1 ? first : await page("zhipu", p);
+      const data = p === 1 ? first : await page("zhonghua", p);
       data.items.forEach((it, i) => rows.set(it.id, data.rows![i]!));
     }
     const now = new Date();
@@ -185,13 +183,13 @@ test("a topic page shows an event's day as one row, led and counted as home lead
     assert.deepEqual(rows.get(released)?.developments, home.developments);
     assert.ok(!rows.has(listed) && !rows.has(covered), "neither a development nor a report its fact's seat does not hold takes a row");
     assert.ok(rows.has(reviewed) && !rows.get(reviewed)?.developments, "the owner's own article keeps a row of its own");
-    assert.ok(!rows.has(google), "a fact outside the topic takes no row");
+    assert.ok(!rows.has(neea), "a fact outside the topic takes no row");
     assert.equal(rows.get(joined)?.developments, undefined, "nor sits under the topic's fact");
     assert.ok(Date.parse(rows.get(joined)!.anchorAt) >= at(6).getTime(), "placed by the topic's fact, not the earlier one outside it");
-    assert.deepEqual((await leadRowOf(google, big, now))?.developments?.map((d) => d.id), [joined], "home leads that day with the other fact");
+    assert.deepEqual((await leadRowOf(neea, big, now))?.developments?.map((d) => d.id), [joined], "home leads that day with the other fact");
     assert.equal(rows.size, 20);
     assert.equal(first.topic.total, 20, "the total counts rows");
     assert.equal(first.pageCount, 1, "pages count rows");
-    assert.equal(await loadTopicPage("zhipu", 2, new Date()), null);
+    assert.equal(await loadTopicPage("zhonghua", 2, new Date()), null);
   } finally { installModules([]); }
 });

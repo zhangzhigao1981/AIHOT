@@ -216,7 +216,7 @@ test("expanded industry/topics.json covers all ENTITIES + RAG/search and /topics
   for (const id of Object.keys(ENTITIES)) {
     assert.ok(entityIds.has(id), `entity ${id} must have a topic in industry/topics.json`);
   }
-  assert.ok(slugs.has("rag") && slugs.has("search"), "RAG and search tags must have field topics");
+  assert.ok(slugs.has("big-unit") && slugs.has("gaokao"), "core history-teaching field tags must have topics");
   for (const t of pack.topics) {
     assert.ok(TOPIC_EN[t.slug]?.name && TOPIC_EN[t.slug]?.definition, `TOPIC_EN must define ${t.slug}`);
   }

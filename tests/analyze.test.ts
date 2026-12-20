@@ -98,32 +98,32 @@ const provider = await stub(async (_hit, req) => {
   }
   if (step === "understand") {
     if (marker === "SENSITIVE") return new Reply(400, { contentFilter: [{ level: 1, role: "user" }], error: { code: "1301", message: "系统检测到输入或生成内容可能包含不安全或敏感内容" } });
-    return answer({ itemType: "model_release", authorRole: "principal", tags: ["模型发布", "开源", "Agent", "不存在的标签"], editorialJudgment: `理由 ${marker}`, titleZh: `理解标题 ${marker}`, summaryZh: `理解摘要 ${marker}。第二句补充一个关键数字。` });
+    return answer({ itemType: "lesson_design", authorRole: "principal", tags: ["教学设计", "课件/学案", "大单元教学", "不存在的标签"], editorialJudgment: `理由 ${marker}`, titleZh: `理解标题 ${marker}`, summaryZh: `理解摘要 ${marker}。第二句补充一个关键数字。` });
   }
   if (step === "structure") {
     if (marker === "BAD_STRUCT") return answer("invalid output");
-    return answer({ category: "ai-models", tags: ["模型发布", "推理"], subjects: ["anthropic", "unknown-co"], scope: "single", fact: { title: `事实 ${marker}`, subject: "某公司", action: "发布", object: "模型", occurredAt: null, evidence: "a lab released a model", conditions: [] } });
+    return answer({ category: "lesson-design", tags: ["教学设计", "大单元教学"], subjects: ["pep", "unknown-co"], scope: "single", fact: { title: `事实 ${marker}`, subject: "人教社", action: "发布", object: "统编教材教研方案", occurredAt: null, evidence: "a lab released a model", conditions: [] } });
   }
   if (step === "structure_summarize") {
     if (marker === "BAD_MERGED_KEY") {
       return answer({
-        category: "ai-models", tags: ["模型发布"], subjects: [], scope: "single", fact: null,
+        category: "lesson-design", tags: ["教学设计"], subjects: [], scope: "single", fact: null,
         title_zh: "漂移键名标题", summary_zh: "漂移键名摘要。",
       });
     }
     // What the backup wrote for a short post on the merged prompt (2026-12-10 replay): the post left in English.
     if (marker === "OUTAGE_SHORT") {
-      return answer({ category: "ai-products", tags: ["产品更新"], subjects: [], scope: "single", fact: null, titleZh: "邀请观看直播", summaryZh: "the debate continues! come hang with us OUTAGE_SHORT" });
+      return answer({ category: "exam-research", tags: ["命题研究"], subjects: [], scope: "single", fact: null, titleZh: "邀请观看直播", summaryZh: "the debate continues! come hang with us OUTAGE_SHORT" });
     }
     if (marker === "BAD_MERGED_EMPTY") {
       return answer({
-        category: "ai-models", tags: ["模型发布"], subjects: [], scope: "single", fact: null,
+        category: "lesson-design", tags: ["教学设计"], subjects: [], scope: "single", fact: null,
         titleZh: "   ", summaryZh: null,
       });
     }
     return answer({
-      category: "ai-models", tags: ["模型发布", "推理"], subjects: ["anthropic", "unknown-co"], scope: "single",
-      fact: { title: `事实 ${marker}`, subject: "某公司", action: "发布", object: "模型", occurredAt: null, evidence: "a lab released a model", conditions: [] },
+      category: "lesson-design", tags: ["教学设计", "大单元教学"], subjects: ["pep", "unknown-co"], scope: "single",
+      fact: { title: `事实 ${marker}`, subject: "人教社", action: "发布", object: "统编教材教研方案", occurredAt: null, evidence: "a lab released a model", conditions: [] },
       titleZh: `合并摘要标题 ${marker}`,
       summaryZh: `合并摘要 ${marker}。第二句补充影响。`,
     });
@@ -167,11 +167,11 @@ test("a selected item: prefilter, two scores, the content understanding and the 
   assert.deepEqual([res!.output!.selected, res!.output!.score], [true, T1 + 1], `${T1 + 3} + ${T1 - 1} >= 2 × ${T1}; the mean is shown`);
   assert.deepEqual(calls("CLEAR").sort(), ["prefilter", "score", "score", "structure", "understand"]);
   const r = await row(id);
-  assert.deepEqual([r.title_zh, r.reason_zh, r.category, r.receipt_ids.length], ["理解标题 CLEAR", "理由 CLEAR", "ai-models", 5]);
+  assert.deepEqual([r.title_zh, r.reason_zh, r.category, r.receipt_ids.length], ["理解标题 CLEAR", "理由 CLEAR", "lesson-design", 5]);
   // Failure case: the writer's independent labels contradict the structural category.
-  assert.deepEqual(r.tags, ["模型发布", "推理", "Anthropic"], "category and tags come from the same structural judgement, plus the verified subject tag");
-  assert.deepEqual(r.subjects, ["anthropic"]);
-  assert.deepEqual([r.output.writer, r.output.itemType, r.output.prefilter.label, r.output.fact.title], ["understand", "model_release", "PASS", "事实 CLEAR"]);
+  assert.deepEqual(r.tags, ["教学设计", "大单元教学", "人民教育出版社"], "category and tags come from the same structural judgement, plus the verified subject tag");
+  assert.deepEqual(r.subjects, ["pep"]);
+  assert.deepEqual([r.output.writer, r.output.itemType, r.output.prefilter.label, r.output.fact.title], ["understand", "lesson_design", "PASS", "事实 CLEAR"]);
   assert.equal(r.output.scope, "single");
   assert.equal(r.output.fact.evidence, "a lab released a model");
   const score = requests.find((q) => q.marker === "CLEAR" && q.step === "score")!;
@@ -227,7 +227,7 @@ test("structure retains head and tail grounded conditions, rejects omitted middl
     { text: "无限免费", quote: "Unlimited free access for everyone." },
     { text: "被省略的中段句子", quote: "This middle detail was omitted." },
   ] };
-  const base = { category: "ai-models", tags: [], subjects: [], fact: frame };
+  const base = { category: "lesson-design", tags: [], subjects: [], fact: frame };
   const out = normalizeStructure(StructureSchema.parse(base), input);
   const material = buildMaterial(input);
   assert.ok(material.includes("Preview is free for Pro users until October 10."), "opening head condition reaches the model");
@@ -262,7 +262,7 @@ test("unselected items skip understand_article, merge structure+summary on a sha
   const nearRow = await row(nearId);
   assert.equal(nearRow.receipt_ids.length, 4, "merged receipt is recorded once, not duplicated");
   assert.equal(nearRow.output.writer, "summarize");
-  assert.deepEqual(nearRow.tags, ["模型发布", "推理", "Anthropic"], "merged call still produces grounded structure tags");
+  assert.deepEqual(nearRow.tags, ["教学设计", "大单元教学", "人民教育出版社"], "merged call still produces grounded structure tags");
 
   // Out-of-band clearly low score: early-stops after 1 score call + 1 merged structure_summarize call (3 receipts total).
   const earlyLowId = await article("EARLY_LOW");
@@ -323,7 +323,7 @@ test("in a DeepSeek outage the backup's merged answer keeps its structure; a sho
     assert.deepEqual([post!.output!.selected, post!.output!.titleZh, post!.output!.summaryZh], [false, "翻译标题 OUTAGE_SHORT", "翻译摘要 OUTAGE_SHORT。第二句补充影响。"]);
     assert.deepEqual(calls("OUTAGE_SHORT").sort(), ["prefilter", "score", "structure_summarize", "structure_summarize", "summarize"], "the rewrite goes to the backup, not the failing primary again");
     const r = await row(postId);
-    assert.deepEqual([r.category, r.receipt_ids.length], ["ai-products", 4], "the backup's structure stays, with the short-post copy's receipt beside it");
+    assert.deepEqual([r.category, r.receipt_ids.length], ["exam-research", 4], "the backup's structure stays, with the short-post copy's receipt beside it");
     const summarize = requests.find((q) => q.marker === "OUTAGE_SHORT" && q.step === "summarize")!;
     assert.equal(summarize.user, buildShortTweetPrompt(translateInputOf((await loadAnalyzeInput(postId))!)), "the short-post prompt, not the article one");
 
@@ -490,8 +490,8 @@ const shutdownProvider = await stub(async (_hit, request) => {
   if (step === "understand" && active.writingAnswer) { active.writingAsked!.open(); await active.writingAnswer.promise; }
   const content = step === "prefilter" ? { label: "PASS", reason: "AI model release" }
     : step === "score" ? { attentionScore: SELECTING_SCORE }
-      : step === "structure" ? { category: "ai-models", tags: ["模型发布"], subjects: [], fact: { title: "新模型发布" } }
-        : { itemType: "model_release", authorRole: "principal", tags: ["模型发布"], editorialJudgment: "模型有明确的能力提升", titleZh: `新模型发布 ${T}`, summaryZh: "模型发布并提供了评测和价格。" };
+      : step === "structure" ? { category: "lesson-design", tags: ["教学设计"], subjects: [], fact: { title: "大单元教学设计发布" } }
+        : { itemType: "lesson_design", authorRole: "principal", tags: ["教学设计"], editorialJudgment: "给出了完整史料问题链与板书设计", titleZh: `大单元教学设计 ${T}`, summaryZh: "提供了完整的大单元教学设计与史料分析。" };
   return { id: `stub-${active.calls.length}`, choices: [{ message: { content: JSON.stringify(content) } }], usage: { prompt_tokens: 10, completion_tokens: 10, total_tokens: 20 } };
 });
 const children = new Set<ReturnType<typeof spawn>>();
@@ -616,7 +616,7 @@ test("an unresolved current identity rejects without falling back to summarize o
 });
 
 const missingArticle = (changes: Partial<AnalyzeInputArticle> = {}): AnalyzeInputArticle => ({
-  id: `missing-${tag()}`, revision: 1, title: "模型发布", url: "https://example.org/news", author: null,
+  id: `missing-${tag()}`, revision: 1, title: "教学设计", url: "https://example.org/news", author: null,
   publishedAt: new Date("2026-10-02T00:00:00Z"), bodyStatus: "unconfirmed", bodyText: null,
   excerpt: null, media: [], xPost: null,
   source: { name: "Fixture", kind: "rss", tier: "T1", firstParty: true }, ...changes,

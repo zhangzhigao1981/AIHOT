@@ -24,13 +24,74 @@ import {
 } from "@aihot/backend/events/graph";
 import {
   bilingualSim,
-  extractSignature,
+  extractSignature as rawExtractSignature,
   hardConflictCheck,
-  isRollingUrl,
+  isRollingUrl as rawIsRollingUrl,
   normalizedFactKey,
   safeSliceCodePoints,
   type SignatureInput,
 } from "@aihot/backend/events/signature";
+
+const AI_FIXTURE_PACK: IndustryGroupingPack = {
+  entities: [
+    { id: "openai", pattern: /openai|chatgpt|\bgpt[- ]?[o\d]|\bsora\b|\bcodex\b|\baltman\b|奥尔?特曼|\bastra\b|\bsol\b(?![-_](?:h\d|pi|exec|bench)|\s+bench\b)/i },
+    { id: "anthropic", pattern: /anthropic|\bclaude\b|\b(?:opus|sonnet|haiku)\s*\d|\bfable\b|\bmythos\b|\bamodei\b|阿莫迪/i },
+    { id: "google", pattern: /google|deepmind|\bgemini\b|谷歌|notebooklm|\bveo\s?\d|alphafold|nano\s*banana|antigravity/i },
+    { id: "deepseek", pattern: /deepseek|深度求索/i },
+    { id: "qwen", pattern: /\bqwen|通义|千问|alibaba|阿里云|阿里巴巴|阿里/i },
+    { id: "minimax", pattern: /minimax|海螺|hailuo|稀宇科技/i },
+    { id: "zhipu", pattern: /智谱|\bglm[- ]?[3-9]|\bz\.ai\b|zhipu/i },
+    { id: "meta", pattern: /\bmeta\b|\bllama\b|扎克伯格|zuckerberg|\bmuse\b/i },
+    { id: "nvidia", pattern: /nvidia|英伟达|nemotron|blackwell|rubin|\bcuda\b|黄仁勋|jensen\s+huang/i },
+    { id: "cursor", pattern: /\bcursor\b|anysphere/i },
+    { id: "openrouter", pattern: /openrouter/i },
+    { id: "xiaomi", pattern: /小米|xiaomi|\bmimo\b/i },
+    { id: "suno", pattern: /\bsuno\b/i },
+    { id: "sensetime", pattern: /\bsensetime\b|商汤|sensenova/i },
+    { id: "ai2", pattern: /\bai2\b|allen\s*ai|\ballenai\b|\bolmo\b/i },
+    { id: "typesafe", pattern: /\btypesafe\b|\bjev\b/i },
+  ],
+  productFamilies: [
+    "gpt",
+    "claude(?:\\s+(?:code|opus|sonnet|haiku|fable|mythos))?",
+    "opus",
+    "sonnet",
+    "haiku",
+    "gemini",
+    "deepseek(?:-?(?:chat|reasoner|coder|ocr))?",
+    "qwen",
+    "glm",
+    "minimax",
+    "llama",
+    "mimo",
+    "olmo",
+    "sensenova",
+  ],
+  familyAliases: {
+    opus: "claude-opus",
+    sonnet: "claude-sonnet",
+    haiku: "claude-haiku",
+    "deepseek-chat": "deepseek",
+    "deepseek-reasoner": "deepseek",
+  },
+  hostSurfaces: [
+    /\b(antigravity|robotics|notebooklm|gemini\s+(?:app|mac|tasks|flow)|google\s+(?:search|flow|labs|pics|photos)|claude\s+(?:code|cowork)|chatgpt\s+(?:work|mac|ios)|codex|capture)\b/gi,
+  ],
+  benchmarks: [
+    { id: "code-arena", pattern: /\bcode\s*arena\b|webdev\s*arena/i },
+    { id: "design-arena", pattern: /\bdesign\s*arena\b/i },
+    { id: "swe-bench", pattern: /\bswe[- ]?bench\b/i },
+  ],
+  researchOrgs: ["idc", "counterpoint", "gartner", "canalys", "omdia", "forrester", "trendforce", "信通院", "caict"],
+  rollingUrlPrefixes: [
+    "https://docs.deepseek.com/updates",
+    "https://cursor.com/changelog",
+    "https://docs.anthropic.com/en/release-notes",
+    "https://platform.openai.com/docs/changelog",
+  ],
+};
+const extractSignature = (item: SignatureInput, pack: IndustryGroupingPack = AI_FIXTURE_PACK) => rawExtractSignature(item, pack);
+const isRollingUrl = (url: string | null | undefined, pack: IndustryGroupingPack = AI_FIXTURE_PACK) => rawIsRollingUrl(url, pack);
 
 const BASE_TIME = Date.parse("2026-12-01T10:00:00Z");
 const hoursAfter = (h: number) => new Date(BASE_TIME + h * 3_600_000);
@@ -858,4 +919,16 @@ test("P1-1 & P1-2 calibrations: earnings word boundary, hyphen/space edition ver
   assert.ok(extractSignature(makeItem({ id: "p1-15", title: "商汤发布 SenseNova U1.6" })).entities.has("sensetime"));
   assert.ok(extractSignature(makeItem({ id: "p1-16", title: "TypeSafe 发布决策模型 Jev" })).entities.has("typesafe"));
   assert.equal(extractSignature(makeItem({ id: "p1-17", title: "NVIDIA 发布 SOL-ExecBench 与 SoL-Pi 基准" })).entities.has("openai"), false);
+});
+
+test("history-teaching default GROUPING_PACK separates distinct provincial exam papers and institutions", () => {
+  const gdExam = rawExtractSignature(makeItem({ id: "hist-1", title: "2026年广东高考历史卷真题深度解析与命题趋势" }));
+  const zjExam = rawExtractSignature(makeItem({ id: "hist-2", title: "2026年浙江高考历史卷真题深度解析与命题趋势", publishedAt: hoursAfter(1) }));
+  assert.equal(hardConflictCheck(gdExam, zjExam).level, "HARD_D", "distinct provincial exam papers must not auto-merge");
+
+  const pepNotice = rawExtractSignature(makeItem({ id: "hist-3", title: "人民教育出版社发布统编高中历史教材修订说明" }));
+  const neeaNotice = rawExtractSignature(makeItem({ id: "hist-4", title: "教育部教育考试院发布高考历史命题评析", publishedAt: hoursAfter(1) }));
+  assert.ok(pepNotice.entities.has("pep"));
+  assert.ok(neeaNotice.entities.has("neea"));
+  assert.equal(hardConflictCheck(pepNotice, neeaNotice).level, "HARD_D", "distinct institutions must not auto-merge");
 });

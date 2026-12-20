@@ -14,13 +14,13 @@ import { QUEUES, getBoss, stopBoss } from "@aihot/backend/jobs/queue";
 
 after(async () => { await stopBoss(); await closeDb(); });
 
-test("new models require a launch classification as well as an official, new model event", () => {
-  const base = { category: "ai-models", tags: ["模型发布"], authority: 0, previous: null,
+test("daily metrics count total events and omit release figure when RELEASE is null", () => {
+  const base = { category: "lesson-design", tags: ["教学设计"], authority: 0, previous: null,
     entry: { sourceId: "official", firstParty: true } } as EditionEntry;
-  const rows = [base, { ...base, tags: ["评测/基准"] }, { ...base, tags: ["产品更新"] },
-    { ...base, category: "ai-products" }, { ...base, authority: 3 },
+  const rows = [base, { ...base, tags: ["命题研究"] }, { ...base, tags: ["教材/课标"] },
+    { ...base, category: "exam-research" }, { ...base, authority: 3 },
     { ...base, previous: { key: "2026-09-30", title: "已报过的发布" } }, { ...base, tags: [] }];
-  assert.equal(dailyMetrics(rows).modelsReleased, 1);
+  assert.equal(dailyMetrics(rows).modelsReleased, undefined);
   assert.equal(dailyMetrics(rows).totalEvents, 7);
 });
 
@@ -28,28 +28,28 @@ test("category corrections revise every standard report atomically without selec
   await getBoss(); // the digest check below reads the job table
   const sourceId = `category-${tag()}`;
   await sql`INSERT INTO sources (id,name,kind,tier,participation_mode) VALUES (${sourceId},'Category fixture','rss','T1','editorial')`;
-  const { articleId } = await upsertMaterial({ sourceId, url: `https://example.com/${sourceId}`, title: "开源推理工具", bodyText: "工具正文", bodyStatus: "ok", via: "fetch", publishedAt: new Date(Date.now() - 60_000) });
+  const { articleId } = await upsertMaterial({ sourceId, url: `https://example.com/${sourceId}`, title: "高考历史真题解析", bodyText: "解析正文", bodyStatus: "ok", via: "fetch", publishedAt: new Date(Date.now() - 60_000) });
   await sql`INSERT INTO analyses (article_id,input_revision,origin,relevance,category,tags,title_zh,summary_zh,score,selected)
-    VALUES (${articleId},1,'rule','pass','ai-models',ARRAY['模型发布','DeepSeek'],'开源推理工具','冻结摘要',88,true)`;
-  const [story] = await sql`INSERT INTO stories (public_id,title) VALUES (gen_random_uuid(),'工具事件') RETURNING id`;
-  const [fact] = await sql`INSERT INTO facts (public_id,title,story_id) VALUES (${`f-${tag()}`},'工具发布',${story!.id}) RETURNING id`;
+    VALUES (${articleId},1,'rule','pass','lesson-design',ARRAY['教学设计','高中历史'],'高考历史真题解析','冻结摘要',88,true)`;
+  const [story] = await sql`INSERT INTO stories (public_id,title) VALUES (gen_random_uuid(),'命题事件') RETURNING id`;
+  const [fact] = await sql`INSERT INTO facts (public_id,title,story_id) VALUES (${`f-${tag()}`},'真题解析发布',${story!.id}) RETURNING id`;
   await sql`INSERT INTO fact_articles (fact_id,article_id,role) VALUES (${fact!.id},${articleId},'report')`;
   await publishArticle(articleId, { releasedAt: new Date(Date.now() - 60_000) });
   const entry = { itemId: articleId, title: "冻结标题", summary: "冻结摘要", sourceId, firstParty: true, role: "官方" };
   const contents = [
-    { kind: "daily", key: "2097-01-02", content: { leadItemId: articleId, lead: { title: "冻结头条" }, highlights: [articleId], flashes: [], sections: [{ label: "模型发布/更新", items: [entry] }], metrics: { totalEvents: 1, modelsReleased: 1 } } },
-    ...(["weekly", "monthly"] as const).map(kind => ({ kind, key: kind === "weekly" ? "2097-W01" : "2097-01", content: { headline: "冻结头条", leadItemId: articleId, storyOrder: [articleId], overview: "保留总述", themes: [{ heading: "模型发布/更新", summary: "旧模型导读", storyRefs: [entry] }], metrics: { totalStories: 1 } } })),
+    { kind: "daily", key: "2097-01-02", content: { leadItemId: articleId, lead: { title: "冻结头条" }, highlights: [articleId], flashes: [], sections: [{ label: "教学设计/课件学案", items: [entry] }], metrics: { totalEvents: 1 } } },
+    ...(["weekly", "monthly"] as const).map(kind => ({ kind, key: kind === "weekly" ? "2097-W01" : "2097-01", content: { headline: "冻结头条", leadItemId: articleId, storyOrder: [articleId], overview: "保留总述", themes: [{ heading: "教学设计/课件学案", summary: "旧导读", storyRefs: [entry] }], metrics: { totalStories: 1 } } })),
   ];
   for (const r of contents) await sql`INSERT INTO reports (kind,key,window_start,window_end,content,generated_at)
     VALUES (${r.kind},${r.key},now(),now(),${sql.json(r.content as never)},now())`;
   const [before] = await sql`SELECT selected,seat,score,visible_after,selected_ready_at FROM publications WHERE article_id=${articleId}`;
-  const change = (actor: string) => overrideFields(articleId, { fields: { category: "ai-products", tags: ["开源/仓库", "DeepSeek"] }, version: 0, reason: "工具不是模型" }, actor);
+  const change = (actor: string) => overrideFields(articleId, { fields: { category: "exam-research", tags: ["命题研究", "新高考"] }, version: 0, reason: "属于命题研究" }, actor);
   await sql.unsafe(`CREATE FUNCTION reject_category_audit() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN
     IF NEW.actor = 'reject-category' THEN RAISE EXCEPTION 'category audit rejected'; END IF; RETURN NEW; END $$`);
   await sql.unsafe("CREATE TRIGGER reject_category_audit BEFORE INSERT ON audit_log FOR EACH ROW EXECUTE FUNCTION reject_category_audit()");
   try {
     await assert.rejects(change("reject-category"), /category audit rejected/);
-    assert.equal((await sql`SELECT category FROM publications WHERE article_id=${articleId}`)[0]!.category, "ai-models");
+    assert.equal((await sql`SELECT category FROM publications WHERE article_id=${articleId}`)[0]!.category, "lesson-design");
     assert.equal((await sql`SELECT 1 FROM report_revisions WHERE report_id IN (SELECT id FROM reports WHERE key IN ('2097-01-02','2097-W01','2097-01'))`).length, 0);
   } finally {
     await sql.unsafe("DROP TRIGGER reject_category_audit ON audit_log; DROP FUNCTION reject_category_audit()");
@@ -62,12 +62,11 @@ test("category corrections revise every standard report atomically without selec
     const c = saved!.content;
     assert.equal(c.leadItemId, articleId);
     if (r.kind === "daily") {
-      assert.deepEqual(c.sections, [{ key: "ai-products", label: "产品发布/更新", items: [entry] }]);
-      assert.equal(c.metrics.modelsReleased, 0);
+      assert.deepEqual(c.sections, [{ key: "exam-research", label: "命题与备考研究", items: [entry] }]);
       assert.deepEqual(c.highlights, [articleId]);
       assert.equal(c.lead.title, "冻结头条");
     } else {
-      assert.deepEqual(c.themes, [{ key: "ai-products", heading: "产品发布/更新", summary: null, storyRefs: [entry] }]);
+      assert.deepEqual(c.themes, [{ key: "exam-research", heading: "命题与备考研究", summary: null, storyRefs: [entry] }]);
       assert.deepEqual(c.storyOrder, [articleId]);
       assert.equal(c.overview, "保留总述");
     }
@@ -76,28 +75,27 @@ test("category corrections revise every standard report atomically without selec
   assert.equal((await sql`SELECT count(*)::int AS n FROM pgboss.job WHERE name=${QUEUES.digest}`)[0]!.n, digestCount);
   await overrideFields(articleId, { fields: {}, clear: ["category", "tags"], version: 1, reason: "验证撤销纠错" }, "test-category");
   const [restored] = await sql`SELECT content FROM reports WHERE kind='daily' AND key='2097-01-02'`;
-  assert.equal(restored!.content.sections[0].label, "模型发布/更新");
-  assert.equal(restored!.content.metrics.modelsReleased, 1);
+  assert.equal(restored!.content.sections[0].label, "教学设计/课件学案");
 });
 
 test("a correction keeps the introduction of the section it moves into", async () => {
   const sourceId = `category-intro-${tag()}`;
   await sql`INSERT INTO sources (id,name,kind,tier,participation_mode) VALUES (${sourceId},'Category intro fixture','rss','T2','editorial')`;
-  const { articleId } = await upsertMaterial({ sourceId, url: `https://example.com/${sourceId}`, title: "推理工具更新", bodyText: "正文", bodyStatus: "ok", via: "fetch", publishedAt: new Date(Date.now() - 60_000) });
+  const { articleId } = await upsertMaterial({ sourceId, url: `https://example.com/${sourceId}`, title: "命题思路分析", bodyText: "正文", bodyStatus: "ok", via: "fetch", publishedAt: new Date(Date.now() - 60_000) });
   await sql`INSERT INTO analyses (article_id,input_revision,origin,relevance,category,tags,title_zh,summary_zh,score,selected)
-    VALUES (${articleId},1,'rule','pass','ai-models',ARRAY['模型发布'],'推理工具更新','工具更新摘要',70,true)`;
+    VALUES (${articleId},1,'rule','pass','lesson-design',ARRAY['教学设计'],'命题思路分析','分析摘要',70,true)`;
   await publishArticle(articleId, { releasedAt: new Date(Date.now() - 60_000) });
-  const moved = { itemId: articleId, title: "推理工具更新", summary: "工具更新摘要" };
+  const moved = { itemId: articleId, title: "命题思路分析", summary: "分析摘要" };
   const other = (n: number, title: string) => ({ itemId: `${articleId}-${n}`, title, summary: `${title}摘要` });
   const themes = [
-    { heading: "模型发布/更新", summary: "本周模型导读", storyRefs: [moved, other(1, "模型甲"), other(2, "模型乙"), other(3, "模型丙")] },
-    { heading: "产品发布/更新", summary: "本周产品导读", storyRefs: [other(4, "产品甲"), other(5, "产品乙"), other(6, "产品丙")] },
+    { heading: "教学设计/课件学案", summary: "本周教学设计导读", storyRefs: [moved, other(1, "教案甲"), other(2, "教案乙"), other(3, "教案丙")] },
+    { heading: "命题与备考研究", summary: "本周命题研究导读", storyRefs: [other(4, "命题甲"), other(5, "命题乙"), other(6, "命题丙")] },
   ];
   await sql`INSERT INTO reports (kind,key,window_start,window_end,content,generated_at)
     VALUES ('weekly','2097-W02',now(),now(),${sql.json({ headline: "冻结头条", leadItemId: articleId, storyOrder: [articleId], overview: "保留总述", themes, metrics: { totalStories: 7 } } as never)},now())`;
-  await overrideFields(articleId, { fields: { category: "ai-products" }, version: 0, reason: "工具不是模型" }, "test-category");
+  await overrideFields(articleId, { fields: { category: "exam-research" }, version: 0, reason: "属于命题研究" }, "test-category");
   const [saved] = await sql`SELECT content FROM reports WHERE kind='weekly' AND key='2097-W02'`;
   const intros = Object.fromEntries((saved!.content.themes as Array<{ heading: string; summary: string | null }>).map(g => [g.heading, g.summary]));
   // The section it left may name it, so its introduction goes; the target's names only what is still there.
-  assert.deepEqual(intros, { "模型发布/更新": null, "产品发布/更新": "本周产品导读" });
+  assert.deepEqual(intros, { "教学设计/课件学案": null, "命题与备考研究": "本周命题研究导读" });
 });
