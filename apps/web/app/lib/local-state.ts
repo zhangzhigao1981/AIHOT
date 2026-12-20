@@ -10,6 +10,7 @@ export const KEYS = {
   starred: "aihot-starred-items",
   read: "aihot-read-items",
   unreadOnly: "aihot-unread-only",
+  sortByScore: "aihot-sort-by-score",
   theme: "aihot-theme",
   font: "aihot-font",
   changelogSeen: "aihot-changelog-seen-version",
@@ -36,6 +37,7 @@ function onStorage(event: StorageEvent) {
   if (!isLocalStorageEvent(event)) return;
   if (event.key === null || event.key === KEYS.font) unsavedFont = undefined;
   if (event.key === null || event.key === KEYS.unreadOnly) unsavedUnreadOnly = undefined;
+  if (event.key === null || event.key === KEYS.sortByScore) unsavedSortByScore = undefined;
   if (event.key === null) cache.clear();
   else cache.delete(event.key);
   // Clear the snapshot once, before notifying all cards. Each key is parsed at most once.
@@ -57,6 +59,7 @@ function subscribeKey(key: string) {
 const subscribeStarred = subscribeKey(KEYS.starred);
 const subscribeRead = subscribeKey(KEYS.read);
 const subscribeUnreadOnly = subscribeKey(KEYS.unreadOnly);
+const subscribeSortByScore = subscribeKey(KEYS.sortByScore);
 const subscribeTheme = subscribeKey(KEYS.theme);
 const subscribeFont = subscribeKey(KEYS.font);
 const subscribeChangelog = subscribeKey(KEYS.changelogSeen);
@@ -244,6 +247,19 @@ export function setUnreadOnly(value: boolean) {
 }
 export function useUnreadOnly(): boolean {
   return useSyncExternalStore(subscribeUnreadOnly, getUnreadOnly, () => false);
+}
+
+// Default to sorting each day's articles by editorial score descending; readers can toggle back to chronological order.
+let unsavedSortByScore: boolean | undefined;
+function getSortByScore(): boolean {
+  return unsavedSortByScore ?? (readRaw(KEYS.sortByScore) !== "false");
+}
+export function setSortByScore(value: boolean) {
+  unsavedSortByScore = writeRaw(KEYS.sortByScore, value ? null : "false") ? undefined : value;
+  emit(KEYS.sortByScore);
+}
+export function useSortByScore(): boolean {
+  return useSyncExternalStore(subscribeSortByScore, getSortByScore, () => true);
 }
 
 // appearance

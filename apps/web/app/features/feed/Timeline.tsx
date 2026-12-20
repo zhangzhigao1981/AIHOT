@@ -17,7 +17,7 @@ import { byBeijingDay, formatCount, weekdayLong, weekdayShort } from "../../lib/
 import { apiIn, useLocale, useT } from "../../lib/i18n";
 import { isCrawlerUserAgent, isHydrated } from "../../lib/hydration";
 import { MOTION } from "../../lib/motion";
-import { getReadIds, markRead, setUnreadOnly, useReadSet, useUnreadOnly } from "../../lib/local-state";
+import { getReadIds, markRead, setSortByScore, setUnreadOnly, useReadSet, useSortByScore, useUnreadOnly } from "../../lib/local-state";
 import { filterParams, listPath } from "../../lib/seo";
 import { isReload, readSnapshot, restoreAnchor, saveSnapshot, useSaveOnLeave } from "../../lib/restore";
 
@@ -143,6 +143,7 @@ export function Timeline({ initial, filters }: { initial: TimelineResponse; filt
   const navigation = useNavigation();
   const readSet = useReadSet();
   const unreadOnly = useUnreadOnly();
+  const sortByScore = useSortByScore();
   const historyKey = location.key;
 
   // Back navigation (client side): restore synchronously from the snapshot. A full reload restores
@@ -301,10 +302,14 @@ export function Timeline({ initial, filters }: { initial: TimelineResponse; filt
     [hidden],
   );
   const unreadMember = (card: TimelineCard) => card.group?.memberIds?.some((id) => !readSet.has(id)) ?? false;
-  const days = useMemo(
-    () => byBeijingDay(unreadOnly ? state.cards.filter(unreadVisible) : state.cards, (c) => c.anchorAt),
-    [state.cards, unreadOnly, unreadVisible],
-  );
+  const days = useMemo(() => {
+    const grouped = byBeijingDay(unreadOnly ? state.cards.filter(unreadVisible) : state.cards, (c) => c.anchorAt);
+    if (!sortByScore) return grouped;
+    return grouped.map((g) => ({
+      ...g,
+      entries: [...g.entries].sort((a, b) => (b.item.score ?? -1) - (a.item.score ?? -1)),
+    }));
+  }, [state.cards, unreadOnly, unreadVisible, sortByScore]);
 
   const visibleCount = useMemo(() => days.reduce((n, d) => n + d.entries.length, 0), [days]);
   // With the filter on, a page whose cards are all read would show nothing: keep paging until
@@ -351,10 +356,15 @@ export function Timeline({ initial, filters }: { initial: TimelineResponse; filt
   };
 
   let order = 0;
-  const unreadToggle = (
-    <ToggleChip on={unreadOnly} onToggle={() => { if (!unreadOnly) setReadBefore(readNow()); setUnreadOnly(!unreadOnly); }}>
-      {t("只看未读", "Unread only")}
-    </ToggleChip>
+  const feedControls = (
+    <span className="inline-flex items-center gap-1.5">
+      <ToggleChip on={sortByScore} onToggle={() => setSortByScore(!sortByScore)}>
+        {t("按评分", "Top scored")}
+      </ToggleChip>
+      <ToggleChip on={unreadOnly} onToggle={() => { if (!unreadOnly) setReadBefore(readNow()); setUnreadOnly(!unreadOnly); }}>
+        {t("只看未读", "Unread only")}
+      </ToggleChip>
+    </span>
   );
   // Another category or tag on the way: the list it replaces dims until the new one is in, if it takes a moment
   // (a switch that lands at once does not flash).
@@ -362,7 +372,7 @@ export function Timeline({ initial, filters }: { initial: TimelineResponse; filt
   return (
     <div className={`relative transition-opacity ${switching ? "opacity-55 delay-150" : ""}`}>
       {/* Desktop puts it on the first date row; phones, and a list the filter left empty, keep its own row. */}
-      <div className={`mb-2 flex justify-end ${days.length ? "lg:hidden" : ""}`}>{unreadToggle}</div>
+      <div className={`mb-2 flex justify-end ${days.length ? "lg:hidden" : ""}`}>{feedControls}</div>
 
       {days.length === 0 && !loadingMore && (
         <div className="lg:card">
@@ -388,7 +398,7 @@ export function Timeline({ initial, filters }: { initial: TimelineResponse; filt
         const count = unreadOnly ? cards.length : (state.dayCounts[day] ?? cards.length);
         return (
           <section key={day} aria-label={day} className="lg:mb-1">
-            <DayHeader day={day} today={today} count={count} collapsed={collapsed} onToggle={() => toggleDay(day)} aside={dayIndex === 0 ? unreadToggle : undefined} asideOnPhone={false} />
+            <DayHeader day={day} today={today} count={count} collapsed={collapsed} onToggle={() => toggleDay(day)} aside={dayIndex === 0 ? feedControls : undefined} asideOnPhone={false} />
             <Collapse open={!collapsed}>
                 <ol className="lg:pt-1">
                   {cards.map((c) => {

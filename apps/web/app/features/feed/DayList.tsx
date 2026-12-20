@@ -1,17 +1,18 @@
 // A page of reports grouped by Beijing day with the same rail and rows as the home timeline
 // (全部动态, topics, search results).
 import { IntentLink } from "../../components/ui/IntentLink";
+import { ToggleChip } from "../../components/ui/Controls";
 import { useMemo } from "react";
 import type { FeedItemSummary, TopicPageRow } from "@aihot/contracts/site";
 import { IconChevronRight } from "../../components/icons";
 import { beijingDate } from "@aihot/contracts/time";
 import { byBeijingDay } from "../../lib/format";
-import { markRead, useReadSet } from "../../lib/local-state";
+import { markRead, setSortByScore, useReadSet, useSortByScore } from "../../lib/local-state";
 import { DayHeader, TimelineSlot } from "./Timeline";
 import { FeedItem } from "./FeedItem";
 import { useT } from "../../lib/i18n";
 
-export function DayList({ items, rows, todayCount = null, headerAside, tagTopics, currentTopicSlug }: {
+export function DayList({ items, rows, todayCount = null, headerAside, tagTopics, currentTopicSlug, allowScoreSort = false }: {
   items: FeedItemSummary[];
   /** Each item's row, as home folds it (topic pages): placed by the row's time, with its counts and developments. */
   rows?: TopicPageRow[];
@@ -19,19 +20,39 @@ export function DayList({ items, rows, todayCount = null, headerAside, tagTopics
   headerAside?: React.ReactNode;
   tagTopics?: Record<string, string>;
   currentTopicSlug?: string;
+  allowScoreSort?: boolean;
 }) {
+  const t = useT();
   const readSet = useReadSet();
+  const sortByScore = useSortByScore();
+  const useScoreOrder = allowScoreSort && sortByScore;
   const today = beijingDate(Date.now());
-  const days = useMemo(
-    () => byBeijingDay(items.map((it, i) => ({ it, row: rows?.[i], at: rows?.[i]?.anchorAt ?? it.timelineAt })), (e) => e.at),
-    [items, rows],
-  );
+  const days = useMemo(() => {
+    const grouped = byBeijingDay(items.map((it, i) => ({ it, row: rows?.[i], at: rows?.[i]?.anchorAt ?? it.timelineAt })), (e) => e.at);
+    if (!useScoreOrder) return grouped;
+    return grouped.map((g) => ({
+      ...g,
+      entries: [...g.entries].sort((a, b) => (b.it.score ?? -1) - (a.it.score ?? -1)),
+    }));
+  }, [items, rows, useScoreOrder]);
+  const scoreToggle = allowScoreSort ? (
+    <ToggleChip on={sortByScore} onToggle={() => setSortByScore(!sortByScore)}>
+      {t("按评分", "Top scored")}
+    </ToggleChip>
+  ) : null;
+  const firstAside = headerAside || scoreToggle ? (
+    <span className="inline-flex items-center gap-2">
+      {headerAside}
+      {scoreToggle}
+    </span>
+  ) : undefined;
   return (
     <div>
+      {scoreToggle && days.length > 0 && <div className="mb-2 flex justify-end lg:hidden">{scoreToggle}</div>}
       {days.map(({ day, entries: list }, i) => (
         // Relevance can split a day into several runs. Keep the key stable when a new report tops the day.
         <section key={`${day}:${i}`} aria-label={day}>
-          <DayHeader day={day} today={today} count={day === today ? todayCount : null} aside={i === 0 ? headerAside : undefined} />
+          <DayHeader day={day} today={today} count={day === today ? todayCount : null} aside={i === 0 ? firstAside : undefined} asideOnPhone={!scoreToggle} />
           <ol className="lg:pt-1">
             {list.map(({ it, row, at }) => (
               <TimelineSlot key={it.id} at={at}>
