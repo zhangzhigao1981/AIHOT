@@ -17,6 +17,8 @@ services:
       RSS_FULL_CONTEXT: "True"
       GATHER.CONTENT: "True"
       GATHER.CONTENT_AUTO_CHECK: "True"
+      GATHER.CONTENT_AUTO_INTERVAL: "5"
+      GATHER.CONTENT_BATCH_SIZE: "10"
       TZ: Asia/Shanghai
     volumes:
       - wemp-data:/app/data
